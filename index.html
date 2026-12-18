@@ -1,0 +1,1653 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>genZnexis — Learn • Tech • Play • Entertain</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-2: #122d52;
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --ink: #0f1f3d;
+      --muted: #52647e;
+      --line: #d6e1f0;
+      --edu: #0b63e5;
+      --tech: #7c18c4;
+      --game: #e8112d;
+      --ent: #16a34a;
+      --z-a: #ff8c00;
+      --z-b: #ff3d00;
+      --gold: #f59e0b;
+      --shadow: 0 4px 16px rgba(11, 31, 58, 0.06);
+      --shadow-lg: 0 12px 28px rgba(11, 31, 58, 0.14);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; cursor: pointer; }
+    button, input, select, textarea { font-family: inherit; }
+    button { cursor: pointer; }
+
+    body.dark-mode {
+      --bg: #070f1e;
+      --surface: #0f1b30;
+      --ink: #e8eef8;
+      --muted: #9eb0ca;
+      --line: #213452;
+      --shadow: 0 4px 16px rgba(0,0,0,0.35);
+      --shadow-lg: 0 12px 28px rgba(0,0,0,0.5);
+    }
+
+    .container { max-width: 1260px; margin: 0 auto; padding: 0 16px; }
+
+    /* Top Utility Bar */
+    .topbar {
+      background: var(--navy);
+      color: #dbe8ff;
+      font-size: 12.5px;
+      padding: 7px 0;
+      border-bottom: 2px solid transparent;
+      border-image: linear-gradient(90deg, var(--edu), var(--tech), var(--z-a), var(--game), var(--ent)) 1;
+    }
+    .topbar-in, .topbar-left, .topbar-right, .topbar-links {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .topbar-links a:hover { color: #ffd166; }
+    .sep { opacity: 0.35; }
+    .top-btn, .lang-wrap {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255,255,255,0.1); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 7px;
+      padding: 3px 9px; font-size: 12px; font-weight: 700;
+    }
+    .top-btn:hover { background: rgba(255,255,255,0.2); }
+    .lang-wrap select {
+      background: transparent; color: #fff; border: 0; outline: none;
+      font-size: 12px; font-weight: 700; max-width: 175px;
+    }
+    .lang-wrap select option, .lang-wrap select optgroup { background: var(--navy); color: #fff; }
+
+    /* Header */
+    .header { background: var(--surface); border-bottom: 1px solid var(--line); padding: 12px 0; }
+    .header-in { display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+    .brand-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; flex-direction: column; line-height: 1; }
+    .brand-word {
+      font-size: clamp(28px, 3.2vw, 36px); font-weight: 900; letter-spacing: -1.4px;
+      color: var(--ink);
+    }
+    .brand-word .z-char {
+      background: linear-gradient(135deg, #ffae00, var(--z-b));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+      display: inline-block; transform: skewX(-6deg) scale(1.08); margin: 0 1px;
+    }
+    .brand-sub { font-size: 10px; font-weight: 800; letter-spacing: 2px; color: var(--muted); margin-top: 3px; }
+    .logo-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bg); border: 1.5px dashed var(--line); border-radius: 999px;
+      padding: 5px 11px; font-size: 12px; font-weight: 800; color: var(--ink);
+    }
+    .logo-pill img { width: 22px; height: 22px; border-radius: 50%; object-fit: cover; display: none; }
+    .logo-pill.has-logo img { display: inline-block; }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; justify-content: flex-end; }
+    .global-search { display: flex; align-items: center; flex: 1; max-width: 360px; min-width: 200px; }
+    .global-search input {
+      flex: 1; min-width: 0; border: 1.5px solid var(--line); border-right: 0;
+      background: var(--bg); color: var(--ink);
+      border-radius: 999px 0 0 999px; padding: 9px 14px; font-size: 13.5px; outline: none;
+    }
+    .global-search button {
+      border: 0; background: var(--edu); color: #fff;
+      border-radius: 0 999px 999px 0; padding: 9px 14px; font-size: 13px; font-weight: 800;
+    }
+    .manage-btn {
+      background: linear-gradient(135deg, var(--z-a), var(--z-b)); color: #fff;
+      border: 0; border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    }
+    .helper-btn {
+      background: var(--navy); color: #fff;
+      border: 0; border-radius: 10px; padding: 9px 13px; font-size: 12.5px; font-weight: 800; white-space: nowrap;
+    }
+
+    /* Sticky Navbar */
+    .navbar { background: var(--navy); position: sticky; top: 0; z-index: 120; box-shadow: 0 3px 10px rgba(0,0,0,0.16); }
+    .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .nav-list::-webkit-scrollbar { display: none; }
+    .nav-link {
+      display: inline-flex; align-items: center; gap: 6px; color: #f1f5ff;
+      padding: 12px 13px; font-size: 13px; font-weight: 700; white-space: nowrap;
+      border-bottom: 3px solid transparent;
+    }
+    .nav-link:hover { background: rgba(255,255,255,0.09); border-bottom-color: var(--z-a); }
+
+    /* Hero */
+    .hero {
+      margin: 18px 0 22px;
+      background: linear-gradient(115deg, #0b1f3a 0%, #113264 55%, #0b63e5 100%);
+      color: #fff; border-radius: var(--radius); padding: 24px 26px;
+      display: grid; grid-template-columns: 1.4fr 0.9fr; gap: 20px; align-items: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 800; letter-spacing: 1px;
+      background: rgba(255,255,255,0.14); padding: 4px 10px; border-radius: 999px; color: #ffe29a; margin-bottom: 8px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: clamp(28px, 3.8vw, 42px); font-weight: 900; line-height: 1.1; }
+    .hero p { margin: 0 0 14px; color: #e2eeff; font-size: 14.5px; }
+    .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hstat { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); border-radius: 12px; padding: 12px; }
+    .hstat strong { display: block; font-size: 19px; font-weight: 900; }
+    .hstat span { font-size: 12px; color: #cfe0ff; font-weight: 600; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: 0; border-radius: 10px; padding: 9px 15px; font-size: 13px; font-weight: 800;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: linear-gradient(135deg, var(--z-a), var(--z-b)); color: #fff; }
+    .btn-white { background: #fff; color: var(--navy); }
+    .btn-edu { background: var(--edu); color: #fff; }
+    .btn-ent { background: var(--ent); color: #fff; }
+    .btn-game { background: var(--game); color: #fff; }
+    .btn-tech { background: var(--tech); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1.5px solid var(--line); }
+
+    /* Sections */
+    .section {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; margin-bottom: 22px; box-shadow: var(--shadow); scroll-margin-top: 60px;
+    }
+    .sec-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--line);
+    }
+    .sec-title { display: flex; align-items: center; gap: 10px; }
+    .sec-num {
+      width: 32px; height: 32px; border-radius: 9px; color: #fff; font-size: 15px; font-weight: 900;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sec-title h2 { margin: 0; font-size: 20px; font-weight: 900; color: var(--ink); }
+    .sec-sub { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    /* Pills & Toggle */
+    .toolbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+    .pills { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 800;
+    }
+    .pill:hover { border-color: var(--edu); }
+    .pill.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    body.dark-mode .pill.active { background: var(--edu); border-color: var(--edu); }
+    .pill.active-ent { background: var(--ent); border-color: var(--ent); color: #fff; }
+    .med-toggle { display: inline-flex; border: 1.5px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .med-btn { border: 0; background: var(--bg); color: var(--ink); padding: 6px 12px; font-size: 12.5px; font-weight: 800; }
+    .med-btn.active { background: var(--navy); color: #fff; }
+
+    /* Section 1: 105+ Exams Directory */
+    .exam-search-box { display: flex; align-items: center; gap: 8px; min-width: 240px; flex: 1; max-width: 340px; }
+    .exam-search-box input {
+      width: 100%; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 8px 12px; font-size: 13px; background: var(--bg); color: var(--ink); outline: none;
+    }
+    .exam-count-badge {
+      background: #e0f2fe; color: #0369a1; font-size: 12px; font-weight: 800;
+      padding: 4px 10px; border-radius: 999px;
+    }
+    body.dark-mode .exam-count-badge { background: #123354; color: #7dd3fc; }
+
+    .exam-dir-grid {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+      max-height: 460px; overflow-y: auto; padding-right: 4px;
+    }
+    .exam-card {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 11px;
+      padding: 11px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 4px;
+      transition: transform 0.12s, border-color 0.12s, box-shadow 0.12s;
+    }
+    .exam-card:hover { transform: translateY(-2px); border-color: var(--edu); box-shadow: var(--shadow); }
+    .exam-card.selected { border-color: var(--edu); box-shadow: 0 0 0 3px rgba(11,99,229,0.16); }
+    .exam-card-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; }
+    .ec-cat { padding: 2px 7px; border-radius: 5px; color: #fff; font-size: 10.5px; }
+    .ec-upsc { background: #0b63e5; }
+    .ec-ssc { background: #0f766e; }
+    .ec-rail { background: #b45309; }
+    .ec-bank { background: #6d28d9; }
+    .ec-def { background: #b91c1c; }
+    .ec-jud { background: #334155; }
+    .ec-state { background: #15803d; }
+    .exam-card h4 { margin: 2px 0 0; font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+    .exam-card small { font-size: 11.5px; color: var(--muted); }
+
+    /* Explorer Panel */
+    .explorer-panel {
+      margin-top: 16px; background: var(--bg); border: 2px solid var(--edu);
+      border-radius: 13px; overflow: hidden; display: none;
+    }
+    .explorer-panel.open { display: block; }
+    .explorer-head {
+      background: var(--navy); color: #fff; padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .breadcrumb { font-size: 14px; font-weight: 800; }
+    .breadcrumb span { color: #ffd166; }
+    .subfolder-tabs {
+      display: flex; gap: 6px; flex-wrap: wrap; padding: 10px 14px;
+      background: var(--surface); border-bottom: 1px solid var(--line);
+    }
+    .sf-tab {
+      border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      padding: 6px 12px; border-radius: 9px; font-size: 12.5px; font-weight: 800;
+    }
+    .sf-tab.active { background: var(--edu); border-color: var(--edu); color: #fff; }
+    .sf-tab.game-tab.active { background: var(--game); border-color: var(--game); color: #fff; }
+    .explorer-body { padding: 16px; }
+
+    .syl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .syl-card {
+      background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--edu);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .syl-card h4 { margin: 0 0 6px; font-size: 14px; }
+    .syl-card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--muted); }
+    .table-wrap { overflow-x: auto; }
+    .pat-table { width: 100%; border-collapse: collapse; background: var(--surface); font-size: 13px; }
+    .pat-table th, .pat-table td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; }
+    .pat-table th { background: var(--navy-2); color: #fff; }
+    .q-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .q-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      text-align: left; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink);
+      border-radius: 8px; padding: 7px 10px; font-size: 12.5px; font-weight: 600; width: 100%;
+    }
+    .opt-btn.correct { background: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 800; }
+    .opt-btn.wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; font-weight: 800; }
+    .q-exp { background: rgba(11,99,229,0.08); border-left: 4px solid var(--edu); padding: 6px 9px; border-radius: 6px; font-size: 12px; }
+
+    /* NCERT Grids */
+    .book-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .book-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 11px; padding: 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .book-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .cls-badge { background: var(--navy); color: #fff; font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 5px; }
+    .sub-tag { font-size: 11.5px; font-weight: 800; color: var(--edu); }
+    .book-card h4 { margin: 5px 0 2px; font-size: 14px; }
+    .book-note { font-size: 12px; color: var(--muted); }
+    .book-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .book-actions.single { grid-template-columns: 1fr; }
+    .mini-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 7px 8px; border-radius: 8px; font-size: 12px; font-weight: 800; border: 0; color: #fff;
+    }
+
+    /* Daily Free CA Strip & Alerts Templates */
+    .daily-strip {
+      background: linear-gradient(90deg, rgba(11,99,229,0.12), rgba(255,140,0,0.14));
+      border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .tpl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 16px; }
+    .tpl-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 11px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .tpl-text { font-size: 12px; color: var(--muted); white-space: pre-line; background: var(--surface); padding: 8px; border-radius: 8px; border: 1px solid var(--line); }
+
+    /* Current Affairs */
+    .ca-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .ca-card {
+      background: var(--bg); border: 1px solid var(--line); border-left: 4px solid var(--z-a);
+      border-radius: 10px; padding: 13px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .ca-top { display: flex; justify-content: space-between; font-size: 11px; font-weight: 800; }
+    .ca-cat { background: var(--navy); color: #fff; padding: 2px 8px; border-radius: 4px; }
+    .save-btn {
+      align-self: flex-start; border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+      font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+    }
+    .save-btn.saved { background: #fff7ed; border-color: var(--z-a); color: #c2410c; }
+
+    /* REAL GAMES ARCADE */
+    .arcade-wrap { border-top: 2px solid var(--line); padding-top: 16px; }
+    .game-stage {
+      background: #0d1626; color: #fff; border-radius: 14px; padding: 18px;
+      border: 1px solid #243652;
+    }
+    .game-pane { display: none; }
+    .game-pane.active { display: block; }
+    .g-hud {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      background: rgba(255,255,255,0.08); padding: 9px 14px; border-radius: 10px; margin-bottom: 14px;
+      font-size: 13px; font-weight: 800;
+    }
+    .g-controls { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 12px; }
+    .g-btn {
+      border: 0; border-radius: 8px; padding: 7px 13px; font-size: 12.5px; font-weight: 800; color: #fff;
+    }
+    .g-status { text-align: center; font-weight: 800; font-size: 14px; margin: 10px 0 0; color: #fde047; min-height: 22px; }
+
+    /* Snake */
+    .snake-wrap { display: flex; flex-direction: column; align-items: center; }
+    #snakeCanvas { background: #07121e; border: 3px solid #22c55e; border-radius: 10px; max-width: 100%; touch-action: none; }
+    .dpad { display: grid; grid-template-columns: repeat(3, 46px); gap: 6px; margin-top: 10px; justify-content: center; }
+    .dpad button {
+      height: 44px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 18px; font-weight: 900;
+    }
+
+    /* Chess */
+    .chess-board {
+      display: grid; grid-template-columns: repeat(8, 1fr);
+      width: min(100%, 400px); aspect-ratio: 1; margin: 0 auto;
+      border: 4px solid #334155; border-radius: 8px; overflow: hidden;
+    }
+    .sq {
+      display: flex; align-items: center; justify-content: center;
+      font-size: clamp(22px, 5vw, 34px); user-select: none; cursor: pointer; position: relative;
+    }
+    .sq.light { background: #f1e4c9; color: #111; }
+    .sq.dark { background: #8b5a2b; color: #111; }
+    .sq.sel { box-shadow: inset 0 0 0 4px #facc15; }
+    .sq.hint::after {
+      content: ""; width: 28%; height: 28%; border-radius: 50%; background: rgba(16,185,129,0.75);
+      position: absolute;
+    }
+
+    /* Ludo */
+    .ludo-layout { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: 16px; align-items: start; justify-content: center; max-width: 720px; margin: 0 auto; }
+    .ludo-track {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px;
+      background: #102038; padding: 10px; border-radius: 12px; border: 2px solid #334155;
+    }
+    .l-cell {
+      aspect-ratio: 1; background: #1e3354; border-radius: 7px; padding: 2px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 2px;
+      font-size: 9px; color: #94a3b8; position: relative;
+    }
+    .l-cell.safe { background: #1e3a5f; border: 1.5px solid #facc15; }
+    .l-cell.safe::before { content: "★"; position: absolute; top: 1px; right: 2px; font-size: 8px; color: #facc15; }
+    .l-tok { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; display: inline-block; }
+    .ludo-dice { font-size: 46px; line-height: 1; margin: 6px 0; }
+    .ludo-players { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .lp-card { background: rgba(255,255,255,0.08); border-radius: 9px; padding: 8px; font-size: 12px; border: 2px solid transparent; }
+    .lp-card.active { border-color: #facc15; }
+
+    /* Sudoku */
+    .sudoku-grid {
+      display: grid; grid-template-columns: repeat(9, 1fr);
+      width: min(100%, 396px); margin: 0 auto; border: 3px solid #60a5fa; border-radius: 6px; overflow: hidden;
+    }
+    .sd-cell {
+      aspect-ratio: 1; border: 1px solid #334155; background: #0f1f36; color: #fff;
+      font-size: clamp(14px, 3vw, 20px); font-weight: 800; display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+    }
+    .sd-cell.b-right { border-right: 2.5px solid #60a5fa; }
+    .sd-cell.b-bot { border-bottom: 2.5px solid #60a5fa; }
+    .sd-cell.fixed { background: #172d4d; color: #bae6fd; }
+    .sd-cell.sel { background: #1d4ed8; }
+    .sd-cell.err { background: #b91c1c; color: #fff; }
+    .numpad { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; max-width: 396px; margin: 12px auto 0; }
+    .numpad button {
+      padding: 10px 0; border-radius: 8px; border: 1px solid rgba(255,255,255,0.22);
+      background: rgba(255,255,255,0.1); color: #fff; font-size: 16px; font-weight: 800;
+    }
+
+    /* Stories */
+    .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .story-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .story-cover { height: 108px; padding: 14px; color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
+    .story-genre { align-self: flex-start; background: rgba(255,255,255,0.22); padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .story-cover h3 { margin: 0; font-size: 17px; }
+    .story-body { padding: 13px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+
+    /* Section 6: Storefront & AI English Spoken Teacher */
+    .store-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .store-card {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .price-tag { font-size: 20px; font-weight: 900; color: var(--edu); }
+    .rights-badge { display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: #dcfce7; color: #166534; }
+    body.dark-mode .rights-badge { background: #14532d; color: #86efac; }
+
+    .builder-box {
+      background: var(--bg); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 18px;
+    }
+    .builder-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .builder-grid input, .builder-grid select {
+      border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px;
+      background: var(--surface); color: var(--ink);
+    }
+
+    .spoken-box {
+      background: linear-gradient(120deg, #0b1f3a, #1d1b4b); color: #fff;
+      border-radius: 14px; padding: 18px; border: 1px solid #334155;
+    }
+    .voice-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+    .voice-btn {
+      border: 1.5px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.08); color: #fff;
+      border-radius: 9px; padding: 8px; font-size: 12px; font-weight: 800; text-align: left;
+    }
+    .voice-btn.active { border-color: #facc15; background: rgba(250,204,21,0.2); }
+
+    /* Footer */
+    .trust-strip { background: var(--surface); border-top: 1px solid var(--line); padding: 12px 0; }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; text-align: center; font-weight: 800; font-size: 13px; }
+    .footer { background: var(--navy); color: #d6e4ff; padding: 24px 0 16px; font-size: 13px; }
+    .footer-bot { text-align: center; border-top: 1px solid rgba(255,255,255,0.14); padding-top: 12px; margin-top: 14px; color: #abc3e8; }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(7,15,30,0.75);
+      display: none; align-items: center; justify-content: center; padding: 16px; z-index: 300;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--surface); color: var(--ink); border-radius: 14px;
+      max-width: 720px; width: 100%; max-height: 86vh; display: flex; flex-direction: column; overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+    }
+    .modal-box.sepia { background: #f6efe2; color: #3b2f21; }
+    .modal-box.dark { background: #111827; color: #e5e7eb; }
+    .modal-head { padding: 14px 18px; border-bottom: 1px solid rgba(128,128,128,0.22); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .modal-head h3 { margin: 2px 0 0; font-size: 18px; }
+    .modal-badge { font-size: 11px; font-weight: 800; background: var(--edu); color: #fff; padding: 2px 8px; border-radius: 999px; }
+    .modal-close { border: 0; background: rgba(128,128,128,0.18); color: inherit; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; }
+    .reader-controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 18px; border-bottom: 1px solid rgba(128,128,128,0.2); }
+    .rc-btn { border: 1px solid rgba(128,128,128,0.35); background: transparent; color: inherit; padding: 4px 10px; border-radius: 7px; font-size: 12px; font-weight: 800; }
+    .rc-btn.active { background: var(--edu); border-color: var(--edu); color: #fff; }
+    .modal-body { padding: 16px 20px; overflow-y: auto; line-height: 1.7; }
+    .mgr-form { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .mgr-form input, .mgr-form select, .mgr-form textarea { border: 1.5px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; background: var(--bg); color: var(--ink); }
+    .mgr-form .full { grid-column: span 2; }
+    .mgr-item { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin-bottom: 7px; font-size: 12.5px; }
+
+    /* AI Drawer */
+    .ai-fab {
+      position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%;
+      border: 3px solid #fff; background: linear-gradient(135deg, var(--edu), var(--tech));
+      color: #fff; font-size: 24px; box-shadow: 0 10px 26px rgba(0,0,0,0.35); z-index: 260;
+    }
+    .ai-drawer {
+      position: fixed; right: 20px; bottom: 86px; width: min(360px, calc(100vw - 28px)); height: 440px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 15px;
+      box-shadow: 0 18px 46px rgba(0,0,0,0.3); display: none; flex-direction: column; overflow: hidden; z-index: 250;
+    }
+    .ai-drawer.open { display: flex; }
+    .ai-head { background: linear-gradient(110deg, var(--navy), var(--tech)); color: #fff; padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+    .ai-msgs { flex: 1; overflow-y: auto; padding: 12px; background: var(--bg); display: flex; flex-direction: column; gap: 8px; }
+    .ai-msg { max-width: 86%; padding: 8px 11px; border-radius: 11px; font-size: 13px; }
+    .ai-msg.bot { align-self: flex-start; background: var(--surface); border: 1px solid var(--line); }
+    .ai-msg.user { align-self: flex-end; background: var(--edu); color: #fff; }
+    .ai-form { display: flex; gap: 6px; padding: 9px; border-top: 1px solid var(--line); background: var(--surface); }
+    .ai-form input { flex: 1; border: 1px solid var(--line); border-radius: 999px; padding: 7px 12px; font-size: 13px; background: var(--bg); color: var(--ink); outline: none; }
+    .ai-form button { border: 0; background: var(--navy); color: #fff; border-radius: 999px; padding: 0 14px; font-weight: 800; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--navy); color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.25s; z-index: 400;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 1024px) {
+      .exam-dir-grid, .book-grid, .builder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .voice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .hero, .ludo-layout, .syl-grid, .q-grid, .ca-grid, .store-grid, .tpl-grid { grid-template-columns: 1fr; }
+      .exam-dir-grid, .book-grid, .story-grid, .builder-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .exam-dir-grid, .book-grid, .story-grid, .mgr-form, .builder-grid, .voice-grid { grid-template-columns: 1fr; }
+      .mgr-form .full { grid-column: span 1; }
+      .trust-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Utility Bar -->
+  <div class="topbar">
+    <div class="container topbar-in">
+      <div class="topbar-left">
+        <strong>📅 Fri, 18 Dec 2026</strong>
+        <div class="topbar-links">
+          <a onclick="openInfo('About Us')">About Us</a><span class="sep">|</span>
+          <a onclick="openInfo('Contact')">Contact</a><span class="sep">|</span>
+          <a onclick="openInfo('Privacy Policy')">Privacy</a><span class="sep">|</span>
+          <a onclick="openInfo('Disclaimer')">Disclaimer</a>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <button type="button" class="top-btn" id="soundToggle" onclick="toggleSound()">🔊 Sound: ON</button>
+        <button type="button" class="top-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
+        <div class="lang-wrap">
+          <span aria-hidden="true">🌐</span>
+          <select id="langSelect" aria-label="Language Selector" onchange="changeLanguage(this.value)">
+            <optgroup label="22 Scheduled Indian Languages + English">
+              <option value="hi" selected>हिन्दी (Hindi)</option>
+              <option value="en">English</option>
+              <option value="as">অসমীয়া (Assamese)</option>
+              <option value="bn">বাংলা (Bengali)</option>
+              <option value="brx">बड़ो (Bodo)</option>
+              <option value="doi">डोगरी (Dogri)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="kn">ಕನ್ನಡ (Kannada)</option>
+              <option value="ks">کٲشُر (Kashmiri)</option>
+              <option value="kok">कोंकणी (Konkani)</option>
+              <option value="mai">मैथिली (Maithili)</option>
+              <option value="ml">മലയാളം (Malayalam)</option>
+              <option value="mni">ꯃꯩꯇꯩꯂꯣꯟ (Manipuri)</option>
+              <option value="mr">मराठी (Marathi)</option>
+              <option value="ne">नेपाली (Nepali)</option>
+              <option value="or">ଓଡ଼ିଆ (Odia)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+              <option value="sa">संस्कृतम् (Sanskrit)</option>
+              <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+              <option value="sd">سنڌي (Sindhi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="ur">اردو (Urdu)</option>
+            </optgroup>
+            <optgroup label="15 Foreign Languages">
+              <option value="es">Español (Spanish)</option>
+              <option value="fr">Français (French)</option>
+              <option value="de">Deutsch (German)</option>
+              <option value="ar">العربية (Arabic)</option>
+              <option value="ru">Русский (Russian)</option>
+              <option value="ja">日本語 (Japanese)</option>
+              <option value="zh">中文 (Chinese)</option>
+              <option value="ko">한국어 (Korean)</option>
+              <option value="pt">Português (Portuguese)</option>
+              <option value="it">Italiano (Italian)</option>
+              <option value="tr">Türkçe (Turkish)</option>
+              <option value="id">Bahasa Indonesia</option>
+              <option value="th">ไทย (Thai)</option>
+              <option value="vi">Tiếng Việt (Vietnamese)</option>
+              <option value="fa">فارسی (Persian)</option>
+            </optgroup>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header-in">
+      <div class="brand-row">
+        <a class="brand" href="#top" aria-label="genZnexis Home">
+          <span class="brand-word">gen<span class="z-char">Z</span>nexis</span>
+          <span class="brand-sub">LEARN • TECH • PLAY • ENTERTAIN</span>
+        </a>
+        <label class="logo-pill" id="logoPill" title="Upload custom logo">
+          <img id="logoPreview" alt="Custom Logo" />
+          <span id="logoLabel">🖼️ Logo Pill</span>
+          <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="handleLogoUpload(event)" />
+        </label>
+      </div>
+      <div class="header-actions">
+        <form class="global-search" onsubmit="event.preventDefault();applyGlobalSearch();">
+          <input type="text" id="globalSearchInput" placeholder="Search 105+ Exams, NCERT, CA, Store..." oninput="applyGlobalSearch()" />
+          <button type="submit">🔍 Search</button>
+        </form>
+        <button type="button" class="manage-btn" onclick="openLinkManager()">📂 Manage PDF Links</button>
+        <button type="button" class="helper-btn" onclick="openDeployHelper()">🚀 Blogger / Deploy</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="top">
+    <div class="container">
+      <ul class="nav-list">
+        <li><a class="nav-link" href="#gov-exams">1. 105+ Gov Exams</a></li>
+        <li><a class="nav-link" href="#class-9-12">2. Class 9–12 NCERT</a></li>
+        <li><a class="nav-link" href="#class-1-8">3. Class 1–8 NCERT</a></li>
+        <li><a class="nav-link" href="#current-affairs-games">4. CA &amp; Games</a></li>
+        <li><a class="nav-link" href="#stories">5. Stories</a></li>
+        <li><a class="nav-link" href="#storefront-spoken">6. Storefront &amp; Spoken AI</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <span class="hero-eyebrow">COMPLETE STUDY • GAMING • READING • NO-CODE STOREFRONT</span>
+        <h1>gen<span style="color:#ffae00">Z</span>nexis</h1>
+        <p data-i18n="heroDesc">105+ सरकारी परीक्षाएँ, Class 1–12 NCERT PDFs &amp; Solutions, Daily Free &amp; Paid Current Affairs, Real Snake/Chess/Ludo/Sudoku Games, No-Code Legal Storefront और 10-Voice AI English Spoken Teacher — सब एक जगह।</p>
+        <div class="hero-btns">
+          <a class="btn btn-gold" href="#gov-exams">Explore 105+ Exams →</a>
+          <a class="btn btn-white" href="#storefront-spoken">Open Storefront &amp; AI</a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong id="heroExamCount">105+</strong><span>Indian Govt Exams</span></div>
+        <div class="hstat"><strong>₹49 / ₹99</strong><span>CA PDFs &amp; 10-Mock Packs</span></div>
+        <div class="hstat"><strong>4 Real Games</strong><span>Snake • Chess • Ludo • Sudoku</span></div>
+        <div class="hstat"><strong>10 Voices</strong><span>AI English Spoken Teacher</span></div>
+      </div>
+    </section>
+
+    <!-- 1. GOVERNMENT EXAMS (105+ DIRECTORY) -->
+    <section class="section" id="gov-exams">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--edu)">1</span>
+          <div>
+            <h2>Government Exams Directory (105+ Exams)</h2>
+            <div class="sec-sub">किसी भी परीक्षा कार्ड पर क्लिक करें: Syllabus • Pattern • PYQs • Practice Quiz • 60s Quiz Game</div>
+          </div>
+        </div>
+        <span class="exam-count-badge" id="examShowingBadge">Showing 0 exams</span>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="pills" id="examCatPills"></div>
+        <div class="exam-search-box">
+          <input type="text" id="examSearchInput" placeholder="Filter exam (e.g., NTPC, MPPSC, SBI PO)..." oninput="renderExamDir()" />
+        </div>
+      </div>
+
+      <div class="exam-dir-grid" id="examDirGrid"></div>
+
+      <div class="explorer-panel" id="explorerPanel">
+        <div class="explorer-head">
+          <div class="breadcrumb" id="explorerCrumb">📁 Gov Exams / <span>UPSC</span></div>
+          <div style="display:flex;gap:8px;align-items:center;">
+            <a id="explorerArchiveLink" class="btn btn-white" style="padding:5px 11px;font-size:12px;" target="_blank" rel="noopener noreferrer">Official PDF Archive ↗</a>
+            <button type="button" class="btn btn-game" style="padding:5px 11px;font-size:12px;" onclick="closeExplorer()">✕ Close</button>
+          </div>
+        </div>
+        <div class="subfolder-tabs" id="subfolderTabs">
+          <button type="button" class="sf-tab active" data-sf="syllabus" onclick="setSubfolder('syllabus')">📄 Syllabus</button>
+          <button type="button" class="sf-tab" data-sf="pattern" onclick="setSubfolder('pattern')">📊 Exam Pattern</button>
+          <button type="button" class="sf-tab" data-sf="pyqs" onclick="setSubfolder('pyqs')">🗂️ PYQs &amp; PDFs</button>
+          <button type="button" class="sf-tab" data-sf="quiz" onclick="setSubfolder('quiz')">✅ Practice Quiz</button>
+          <button type="button" class="sf-tab game-tab" data-sf="game" onclick="setSubfolder('game')">⚡ 60s Quiz Game</button>
+        </div>
+        <div class="explorer-body" id="explorerBody"></div>
+      </div>
+    </section>
+
+    <!-- 2. CLASS 9–12 NCERT -->
+    <section class="section" id="class-9-12">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--tech)">2</span>
+          <div>
+            <h2>Class 9–12 NCERT Books PDF &amp; Solutions</h2>
+            <div class="sec-sub">Official ncert.nic.in links + Chapter summaries &amp; solved Q&amp;A modal</div>
+          </div>
+        </div>
+        <div class="med-toggle">
+          <button type="button" class="med-btn active" id="m912Hi" onclick="setMed912('hi')">हिन्दी</button>
+          <button type="button" class="med-btn" id="m912En" onclick="setMed912('en')">English</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
+        <div class="pills" id="tabs912">
+          <button type="button" class="pill active" onclick="setClass912(9, this)">Class 9</button>
+          <button type="button" class="pill" onclick="setClass912(10, this)">Class 10</button>
+          <button type="button" class="pill" onclick="setClass912(11, this)">Class 11</button>
+          <button type="button" class="pill" onclick="setClass912(12, this)">Class 12</button>
+        </div>
+      </div>
+      <div class="book-grid" id="grid912"></div>
+    </section>
+
+    <!-- 3. CLASS 1–8 NCERT -->
+    <section class="section" id="class-1-8">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--ent)">3</span>
+          <div>
+            <h2>Class 1–8 NCERT Books PDF</h2>
+            <div class="sec-sub">Foundation textbooks directly linked to ncert.nic.in/textbook.php</div>
+          </div>
+        </div>
+        <div class="med-toggle">
+          <button type="button" class="med-btn active" id="m18Hi" onclick="setMed18('hi')">हिन्दी</button>
+          <button type="button" class="med-btn" id="m18En" onclick="setMed18('en')">English</button>
+        </div>
+      </div>
+      <div class="toolbar-row"><div class="pills" id="pills18"></div></div>
+      <div class="book-grid" id="grid18"></div>
+    </section>
+
+    <!-- 4. DAILY FREE CA, TEMPLATES, CURRENT AFFAIRS & REAL GAMES ARCADE -->
+    <section class="section" id="current-affairs-games">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--game)">4</span>
+          <div>
+            <h2>Daily Free CA, Alerts Templates &amp; Real Games Arcade</h2>
+            <div class="sec-sub">Free daily notes + Copy-paste alerts + 4 playable rule-based games (OUT, Pause, Restart, Sound)</div>
+          </div>
+        </div>
+        <span class="exam-count-badge" id="caSavedBadge">🔖 Saved: 0</span>
+      </div>
+
+      <!-- Daily Free Current Affairs Strip -->
+      <div class="daily-strip">
+        <div>
+          <strong style="color:var(--edu);">🆓 Daily Free Current Affairs (18 Dec 2026):</strong>
+          <span style="font-size:13px;"> ISRO cryogenic test milestone, Digital Library mission &amp; 5-MCQ daily revision ready.</span>
+        </div>
+        <button type="button" class="btn btn-edu" onclick="openDailyFreeQuiz()">Take Free 5-MCQ Strip</button>
+      </div>
+
+      <!-- Copy-Paste Alerts & Current Affairs Templates -->
+      <div class="tpl-grid" id="tplGrid"></div>
+
+      <div class="ca-grid" id="caGrid"></div>
+
+      <div class="arcade-wrap">
+        <div class="toolbar-row">
+          <strong style="font-size:16px;">🎮 Real Games Arcade</strong>
+          <div class="pills" id="gameTabs">
+            <button type="button" class="pill active" onclick="switchGame('snake', this)">🐍 Real Snake</button>
+            <button type="button" class="pill" onclick="switchGame('chess', this)">♟️ Real Chess</button>
+            <button type="button" class="pill" onclick="switchGame('ludo', this)">🎲 Real Ludo</button>
+            <button type="button" class="pill" onclick="switchGame('sudoku', this)">🧩 Real Sudoku</button>
+          </div>
+        </div>
+
+        <div class="game-stage">
+          <!-- REAL SNAKE -->
+          <div class="game-pane active" id="pane-snake">
+            <div class="g-hud">
+              <span>Score: <strong id="snScore">0</strong></span>
+              <span>Best: <strong id="snBest">0</strong></span>
+              <span>State: <strong id="snState">READY</strong></span>
+            </div>
+            <div class="snake-wrap">
+              <canvas id="snakeCanvas" width="320" height="320"></canvas>
+              <div class="dpad">
+                <div></div><button type="button" onclick="snDir(0,-1)">▲</button><div></div>
+                <button type="button" onclick="snDir(-1,0)">◀</button>
+                <button type="button" onclick="snDir(0,1)">▼</button>
+                <button type="button" onclick="snDir(1,0)">▶</button>
+              </div>
+              <div class="g-controls">
+                <button type="button" class="g-btn" style="background:var(--ent)" onclick="snStart()">▶ Start / Restart</button>
+                <button type="button" class="g-btn" style="background:var(--edu)" onclick="snTogglePause()">⏸ Pause / Resume</button>
+                <button type="button" class="g-btn" style="background:var(--game)" onclick="snOut('Manual Quit / OUT')">⛔ Quit / OUT</button>
+              </div>
+              <div class="g-status" id="snStatus">Press Start and use Arrow Keys / D-Pad / Swipe!</div>
+            </div>
+          </div>
+
+          <!-- REAL CHESS -->
+          <div class="game-pane" id="pane-chess">
+            <div class="g-hud">
+              <span>Turn: <strong id="chTurn">White (You)</strong></span>
+              <span>Captured: <strong id="chCap">0</strong></span>
+              <span>Status: <strong id="chState">ACTIVE</strong></span>
+            </div>
+            <div class="chess-board" id="chessBoard"></div>
+            <div class="g-controls">
+              <button type="button" class="g-btn" style="background:var(--ent)" onclick="chInit()">↻ Restart</button>
+              <button type="button" class="g-btn" style="background:var(--edu)" onclick="chPauseToggle()">⏸ Pause / Resume</button>
+              <button type="button" class="g-btn" style="background:var(--game)" onclick="chResign()">🏳 Resign / OUT</button>
+            </div>
+            <div class="g-status" id="chStatus">Tap a White piece to see legal moves.</div>
+          </div>
+
+          <!-- REAL LUDO -->
+          <div class="game-pane" id="pane-ludo">
+            <div class="g-hud">
+              <span>Turn: <strong id="ldTurn">Red (You)</strong></span>
+              <span>Goal: <strong>Track 0 → 23</strong></span>
+              <span>Status: <strong id="ldState">ACTIVE</strong></span>
+            </div>
+            <div class="ludo-layout">
+              <div class="ludo-track" id="ludoTrack"></div>
+              <div style="text-align:center;">
+                <div class="ludo-dice" id="ludoDice">🎲</div>
+                <button type="button" class="g-btn" style="background:var(--z-a);width:100%;padding:10px;" onclick="ldRoll()">🎲 Roll Dice (1–6)</button>
+                <div class="ludo-players" id="ludoPlayers" style="margin-top:12px;"></div>
+                <div class="g-controls">
+                  <button type="button" class="g-btn" style="background:var(--ent)" onclick="ldInit()">↻ Restart</button>
+                  <button type="button" class="g-btn" style="background:var(--edu)" onclick="ldPauseToggle()">⏸ Pause</button>
+                  <button type="button" class="g-btn" style="background:var(--game)" onclick="ldForfeit()">⛔ Forfeit / OUT</button>
+                </div>
+              </div>
+            </div>
+            <div class="g-status" id="ldStatus">Roll a 1–6 to move your Red token! ★ squares are safe from capture.</div>
+          </div>
+
+          <!-- REAL SUDOKU -->
+          <div class="game-pane" id="pane-sudoku">
+            <div class="g-hud">
+              <span>Difficulty:
+                <select id="sdDiff" onchange="sdInit()" style="background:#1e293b;color:#fff;border:1px solid #475569;border-radius:6px;padding:2px 6px;">
+                  <option value="easy">Easy</option>
+                  <option value="med">Medium</option>
+                  <option value="hard">Hard</option>
+                </select>
+              </span>
+              <span>Mistakes: <strong id="sdMistakes">0/3</strong></span>
+              <span>⏱ <strong id="sdTime">00:00</strong></span>
+            </div>
+            <div class="sudoku-grid" id="sudokuGrid"></div>
+            <div class="numpad" id="sdNumpad"></div>
+            <div class="g-controls">
+              <button type="button" class="g-btn" style="background:var(--ent)" onclick="sdInit()">↻ New Puzzle</button>
+              <button type="button" class="g-btn" style="background:var(--edu)" onclick="sdHint()">💡 Hint</button>
+              <button type="button" class="g-btn" style="background:#64748b" onclick="sdErase()">⌫ Erase</button>
+              <button type="button" class="g-btn" style="background:var(--z-a)" onclick="sdPauseToggle()">⏸ Pause</button>
+              <button type="button" class="g-btn" style="background:var(--game)" onclick="sdOut('Gave Up / OUT')">⛔ Quit / OUT</button>
+            </div>
+            <div class="g-status" id="sdStatus">Select an empty cell and tap a number. 3 mistakes = OUT!</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. NOVEL & STORY READING -->
+    <section class="section" id="stories">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--z-a)">5</span>
+          <div>
+            <h2>Novel &amp; Story Reading</h2>
+            <div class="sec-sub">Distraction-free Reader Mode with A- / A+ font controls and Light / Sepia / Dark themes</div>
+          </div>
+        </div>
+      </div>
+      <div class="story-grid" id="storyGrid"></div>
+    </section>
+
+    <!-- 6. NO-CODE LEGAL STOREFRONT & AI ENGLISH SPOKEN TEACHER -->
+    <section class="section" id="storefront-spoken">
+      <div class="sec-head">
+        <div class="sec-title">
+          <span class="sec-num" style="background:var(--navy)">6</span>
+          <div>
+            <h2>No-Code Legal Storefront &amp; AI English Spoken Teacher</h2>
+            <div class="sec-sub">₹49 Weekly CA • ₹99 Monthly CA • ₹99 10-Mock Test Pack (Any Language) • Authorized/Affiliate Books • 10-Voice AI Tutor</div>
+          </div>
+        </div>
+        <span class="exam-count-badge" id="purchaseBadge">🛒 Unlocked: 0</span>
+      </div>
+
+      <!-- Language & Exam Selector for Mock Pack -->
+      <div class="toolbar-row">
+        <div class="pills">
+          <label style="font-size:12.5px;font-weight:800;">Mock Exam:
+            <select id="mockExamSelect" class="pill" style="padding:5px 10px;">
+              <option>UPSC CSE</option><option>SSC CGL</option><option>RRB NTPC</option>
+              <option>SBI PO</option><option>NDA / CDS</option><option>MPPSC / UPPSC</option>
+            </select>
+          </label>
+          <label style="font-size:12.5px;font-weight:800;">Mock Language:
+            <select id="mockLangSelect" class="pill" style="padding:5px 10px;">
+              <option>Hindi</option><option>English</option><option>Marathi</option>
+              <option>Tamil</option><option>Telugu</option><option>Bengali</option><option>Gujarati</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn btn-outline" onclick="openPurchasesModal()">My Unlocked Items</button>
+      </div>
+
+      <!-- Storefront Cards -->
+      <div class="store-grid" id="storeGrid"></div>
+
+      <!-- No-Code Item Builder (Add/Edit/Delete + JSON Export/Import) -->
+      <div class="builder-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="font-size:14.5px;">🛠️ No-Code Store Item Builder (Add / Edit / Delete • JSON Backup)</strong>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="exportStoreJson()">Export JSON</button>
+            <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="openImportStoreModal()">Import JSON</button>
+          </div>
+        </div>
+        <form class="builder-grid" onsubmit="saveStoreItem(event)">
+          <input type="hidden" id="stEditId" />
+          <input id="stTitle" placeholder="Item Title (e.g., Polity Partner Book)" required />
+          <input id="stExam" placeholder="Exam / Tag (e.g., UPSC / SSC)" required />
+          <input type="number" id="stPrice" placeholder="Price ₹ (e.g., 99)" min="0" required />
+          <select id="stRights">
+            <option value="genZnexis Original">genZnexis Original</option>
+            <option value="Authorized Reseller">Authorized Reseller</option>
+            <option value="Affiliate Link">Affiliate Link</option>
+          </select>
+          <input id="stCheckout" placeholder="Razorpay/Gumroad/Affiliate URL (optional)" style="grid-column:span 2;" />
+          <input id="stSample" placeholder="Sample Preview Note" />
+          <button type="submit" class="btn btn-ent" id="stSubmitBtn">+ Add / Save Item</button>
+        </form>
+      </div>
+
+      <!-- 10-Voice AI English Spoken Teacher -->
+      <div class="spoken-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <h3 style="margin:0;font-size:18px;">🎙️ AI English Spoken Teacher (10 Voices: 5 Girl, 5 Boy)</h3>
+            <small style="color:#cbd5e1;">Web Speech API with safe fallback • 10-Min Free Trial Timer • ₹99 One-to-One Demo Unlock</small>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <span class="exam-count-badge" id="trialTimer">⏱ Free Trial: 10:00</span>
+            <button type="button" class="btn btn-gold" onclick="toggleTrialTimer()" id="trialBtn">▶ Start Trial</button>
+            <button type="button" class="btn btn-white" onclick="unlockOneToOneDemo()">Unlock ₹99 1-to-1 Demo</button>
+          </div>
+        </div>
+
+        <div class="voice-grid" id="voiceGrid"></div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          <input id="spokenText" value="Good morning! Let us practice confident English for your interview today." style="flex:1;min-width:220px;border-radius:9px;border:0;padding:9px 12px;color:#0f1f3d;" />
+          <button type="button" class="btn btn-edu" onclick="speakTutor()">🔊 Speak</button>
+          <button type="button" class="btn btn-outline" onclick="stopTutor()">⏹ Stop</button>
+        </div>
+        <div id="spokenStatus" style="margin-top:8px;font-size:12.5px;color:#fde047;font-weight:700;">Selected Voice: Aria (Girl 1)</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="trust-strip">
+    <div class="container trust-grid">
+      <div>🛡️ 105+ Exam Directory</div>
+      <div>📚 NCERT Class 1–12 Links</div>
+      <div>🎮 4 Real Playable Games</div>
+      <div>🛒 No-Code Legal Storefront</div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bot">© 2026 genZnexis — Learn • Tech • Play • Entertain</div>
+    </div>
+  </footer>
+
+  <!-- Universal Modal -->
+  <div class="modal-bg" id="modalBg" onclick="if(event.target===this) closeModal();">
+    <div class="modal-box" id="modalBox">
+      <div class="modal-head">
+        <div>
+          <span class="modal-badge" id="modalBadge">Info</span>
+          <h3 id="modalTitle">Title</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeModal()">×</button>
+      </div>
+      <div class="reader-controls" id="readerControls" style="display:none;">
+        <button type="button" class="rc-btn" onclick="setReaderFont(-1)">A-</button>
+        <button type="button" class="rc-btn" onclick="setReaderFont(1)">A+</button>
+        <button type="button" class="rc-btn active" id="rtLight" onclick="setReaderTheme('light')">Light</button>
+        <button type="button" class="rc-btn" id="rtSepia" onclick="setReaderTheme('sepia')">Sepia</button>
+        <button type="button" class="rc-btn" id="rtDark" onclick="setReaderTheme('dark')">Dark</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- AI Doubt Solver -->
+  <button type="button" class="ai-fab" onclick="document.getElementById('aiDrawer').classList.toggle('open')" aria-label="AI Doubt Solver">🤖</button>
+  <div class="ai-drawer" id="aiDrawer">
+    <div class="ai-head">
+      <div><h4 style="margin:0;font-size:14px;">genZnexis AI Doubt Solver</h4><small style="color:#dbeafe;font-size:11px;">Offline-safe Study Assistant</small></div>
+      <button type="button" class="modal-close" style="color:#fff;" onclick="document.getElementById('aiDrawer').classList.remove('open')">×</button>
+    </div>
+    <div class="ai-msgs" id="aiMsgs">
+      <div class="ai-msg bot">नमस्ते! <strong>genZnexis AI</strong> में स्वागत है। 105+ Exams, NCERT, Storefront या Spoken AI के बारे में पूछें।</div>
+    </div>
+    <form class="ai-form" onsubmit="sendAi(event)">
+      <input type="text" id="aiIn" placeholder="Ask a doubt..." autocomplete="off" required />
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ========= AUDIO & UI HELPERS ========= */
+    let soundOn = true;
+    let audioCtx = null;
+    function beep(freq = 520, dur = 0.07, type = "sine") {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type; o.frequency.value = freq;
+        g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(); o.stop(audioCtx.currentTime + dur);
+      } catch {}
+    }
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById("soundToggle").textContent = soundOn ? "🔊 Sound: ON" : "🔇 Sound: OFF";
+    }
+    function toggleTheme() {
+      const dark = document.body.classList.toggle("dark-mode");
+      localStorage.setItem("gnz_theme", dark ? "dark" : "light");
+      document.getElementById("themeToggle").textContent = dark ? "☀️ Light" : "🌙 Dark";
+    }
+    if (localStorage.getItem("gnz_theme") === "dark") {
+      document.body.classList.add("dark-mode");
+      document.getElementById("themeToggle").textContent = "☀️ Light";
+    }
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg; t.classList.add("show");
+      clearTimeout(window.__t); window.__t = setTimeout(() => t.classList.remove("show"), 2400);
+    }
+    function copyText(txt, label = "Copied!") {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = txt; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast(label);
+      } catch { showToast("Copy failed"); }
+    }
+    function changeLanguage(code) {
+      const map = {
+        hi: "105+ सरकारी परीक्षाएँ, Class 1–12 NCERT PDFs & Solutions, Daily Free & Paid Current Affairs, Real Snake/Chess/Ludo/Sudoku Games, No-Code Legal Storefront और 10-Voice AI English Spoken Teacher — सब एक जगह।",
+        en: "105+ Indian Government Exams, Class 1–12 NCERT PDFs & Solutions, Daily Free & Paid Current Affairs, Real Snake/Chess/Ludo/Sudoku Games, No-Code Legal Storefront & 10-Voice AI English Spoken Teacher — all in one portal."
+      };
+      const el = document.querySelector("[data-i18n='heroDesc']");
+      if (el) el.textContent = map[code] || map.en;
+      showToast("Language switched: " + code.toUpperCase());
+    }
+
+    /* ========= LOGO PILL UPLOAD ========= */
+    function handleLogoUpload(e) {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const url = String(reader.result || "");
+        localStorage.setItem("gnz_logo_pill", url);
+        applyLogoPill(url);
+        showToast("Custom logo updated!");
+      };
+      reader.readAsDataURL(f);
+    }
+    function applyLogoPill(url) {
+      const pill = document.getElementById("logoPill"), img = document.getElementById("logoPreview"), lbl = document.getElementById("logoLabel");
+      if (url) { img.src = url; pill.classList.add("has-logo"); lbl.textContent = "Logo"; }
+    }
+    applyLogoPill(localStorage.getItem("gnz_logo_pill") || "");
+
+    /* ========= GLOBAL SEARCH ========= */
+    let gQuery = "";
+    function applyGlobalSearch() {
+      gQuery = (document.getElementById("globalSearchInput").value || "").trim().toLowerCase();
+      renderExamDir(); render912(); render18Grid(); renderCa(); renderStories(); renderStore();
+    }
+
+    /* ========= PDF LINK MANAGER (localStorage + JSON Export/Import) ========= */
+    const LINK_KEY = "gnz_custom_pdfs_v2";
+    function getCustomLinks() { try { return JSON.parse(localStorage.getItem(LINK_KEY) || "[]"); } catch { return []; } }
+    function saveCustomLinks(l) { localStorage.setItem(LINK_KEY, JSON.stringify(l)); }
+    function openLinkManager() {
+      const list = getCustomLinks();
+      openModal("localStorage", "PDF & PYQ Link Manager", `
+        <form class="mgr-form" onsubmit="addCustomLink(event)">
+          <input class="full" id="mgrTitle" placeholder="PDF Title (e.g., MPPSC 2025 Prelims Paper)" required />
+          <select id="mgrCat">
+            <option value="UPSC">UPSC</option><option value="SSC">SSC</option>
+            <option value="Railway">Railway</option><option value="Banking">Banking</option>
+            <option value="Defence">Defence</option><option value="Judiciary">Judiciary</option>
+            <option value="State">State PCS / Police</option><option value="NCERT">NCERT</option>
+          </select>
+          <input id="mgrYear" placeholder="Year (e.g., 2025)" />
+          <input class="full" type="url" id="mgrUrl" placeholder="https://... (Official PDF or Drive link)" required />
+          <button type="submit" class="btn btn-edu full">+ Save Custom PDF Link</button>
+        </form>
+        <div style="display:flex;gap:8px;margin-bottom:10px;">
+          <button type="button" class="btn btn-outline" onclick="copyText(JSON.stringify(getCustomLinks(),null,2),'PDF JSON Copied!')">Export JSON</button>
+        </div>
+        ${list.length ? list.map((it, i) => `
+          <div class="mgr-item">
+            <div><strong>${it.title}</strong><br/><small style="color:var(--muted)">${it.cat} • ${it.year}</small></div>
+            <div style="display:flex;gap:6px;">
+              <a class="mini-btn" style="background:var(--edu)" href="${it.url}" target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <button type="button" class="mini-btn" style="background:var(--game)" onclick="delCustomLink(${i})">Del</button>
+            </div>
+          </div>`).join("") : `<p style="color:var(--muted);font-size:13px;">No custom PDF links saved yet.</p>`}`, false);
+    }
+    function addCustomLink(e) {
+      e.preventDefault();
+      const list = getCustomLinks();
+      list.unshift({
+        title: document.getElementById("mgrTitle").value.trim(),
+        cat: document.getElementById("mgrCat").value,
+        year: document.getElementById("mgrYear").value.trim() || "2026",
+        url: document.getElementById("mgrUrl").value.trim()
+      });
+      saveCustomLinks(list); showToast("PDF Link Saved!"); openLinkManager();
+      if (selectedExam) renderExplorerBody();
+    }
+    function delCustomLink(i) { const list = getCustomLinks(); list.splice(i, 1); saveCustomLinks(list); openLinkManager(); }
+
+    /* ========= BLOGGER / DEPLOY HELPER ========= */
+    function openDeployHelper() {
+      const snippet = `<iframe src="https://YOUR-USERNAME.github.io/genznexis/" width="100%" height="960" style="border:0;border-radius:12px;" loading="lazy"></iframe>`;
+      openModal("Deployment", "Blogger Embed & Static Hosting Helper", `
+        <p style="font-size:13.5px;">Blogger XML limits inline JS/SPA routing. Host this single <code>index.html</code> on <strong>GitHub Pages</strong> or <strong>Cloudflare Pages</strong>, then embed using:</p>
+        <div class="tpl-text">${snippet}</div>
+        <button type="button" class="btn btn-edu" style="margin-top:10px;" onclick="copyText(\`${snippet.replace(/`/g,"")}\`,'Embed code copied!')">Copy Iframe Snippet</button>`, false);
+    }
+
+    /* ========= 1. 105+ GOVERNMENT EXAMS DIRECTORY ========= */
+    const ARCHIVES = {
+      UPSC: "https://upsc.gov.in/examinations/previous-question-papers",
+      SSC: "https://ssc.gov.in",
+      Railway: "https://www.rrbcdg.gov.in",
+      Banking: "https://www.ibps.in",
+      Defence: "https://upsc.gov.in/examinations/previous-question-papers",
+      Judiciary: "https://www.sci.gov.in",
+      State: "https://upsc.gov.in"
+    };
+    const EXAMS_RAW = [
+      ["UPSC","UPSC Civil Services (CSE)","IAS / IPS / IFS"], ["UPSC","UPSC IFS","Indian Forest Service"],
+      ["UPSC","UPSC ESE (IES)","Engineering Services"], ["UPSC","UPSC CMS","Combined Medical Services"],
+      ["UPSC","UPSC CAPF AC","Assistant Commandant"], ["UPSC","UPSC CDS I & II","IMA / INA / AFA / OTA"],
+      ["UPSC","UPSC NDA & NA","National Defence Academy"], ["UPSC","Combined Geo-Scientist","Geological Survey"],
+      ["UPSC","EPFO EO / AO","Enforcement / Accounts Officer"], ["UPSC","EPFO APFC","Asst. Provident Fund Commissioner"],
+      ["UPSC","UPSC IES / ISS","Economic / Statistical Service"], ["UPSC","CBI APP","Asst. Public Prosecutor"],
+      ["UPSC","UPSC SO / Steno","Section Officer LDCE"], ["UPSC","UPSC ALC / LEO","Labour Commissioner"],
+      ["SSC","SSC CGL","Combined Graduate Level"], ["SSC","SSC CHSL","10+2 LDC / DEO / JSA"],
+      ["SSC","SSC GD Constable","CAPFs / SSF / Assam Rifles"], ["SSC","SSC MTS & Havaldar","Multi-Tasking Staff"],
+      ["SSC","SSC CPO (SI)","Delhi Police & CAPF SI"], ["SSC","SSC JE (Civil)","Junior Engineer Civil"],
+      ["SSC","SSC JE (Mechanical)","Junior Engineer Mech"], ["SSC","SSC JE (Electrical)","Junior Engineer Elec"],
+      ["SSC","SSC Stenographer C & D","Skill & CBE"], ["SSC","SSC Selection Post","Phase XII / XIII"],
+      ["SSC","SSC JHT","Junior Hindi Translator"], ["SSC","Delhi Police Constable","Executive Male/Female"],
+      ["SSC","Delhi Police Head Constable","Ministerial / AWO"], ["SSC","Delhi Police Driver","Technical & Trade"],
+      ["Railway","RRB NTPC (10+2 UG)","Clerk / Typist / Trains Clerk"], ["Railway","RRB NTPC (Graduate)","Senior Clerk / Goods Guard"],
+      ["Railway","RRB Station Master (ASM)","Traffic & Operations"], ["Railway","RRB TTE / Ticket Collector","Commercial Ticket Staff"],
+      ["Railway","RRB ALP","Assistant Loco Pilot"], ["Railway","RRB Technician Grade I","Signal & Telecom"],
+      ["Railway","RRB Technician Grade III","Mechanical / Electrical"], ["Railway","RRB Group D (Level 1)","Track Maintainer / Helper"],
+      ["Railway","RRB JE (Junior Engineer)","Civil / Mech / Elec / IT"], ["Railway","RPF SI","Railway Protection Force SI"],
+      ["Railway","RPF Constable","Railway Protection Force"], ["Railway","RRB Paramedical","Staff Nurse / Pharmacist"],
+      ["Railway","RRB Ministerial & Isolated","Steno / Teacher"], ["Railway","RRB DMS / CMA","Depot Material / Chemical"],
+      ["Banking","SBI PO","Probationary Officer"], ["Banking","SBI Clerk","Junior Associate"],
+      ["Banking","SBI SO","Specialist Officer"], ["Banking","IBPS PO","Probationary Officer"],
+      ["Banking","IBPS Clerk","Customer Service Associate"], ["Banking","IBPS SO","IT / Agri / Law / HR"],
+      ["Banking","IBPS RRB PO","Officer Scale-I"], ["Banking","IBPS RRB Clerk","Office Assistant"],
+      ["Banking","RBI Grade B","Officer DR General"], ["Banking","RBI Assistant","Regional Office Staff"],
+      ["Banking","NABARD Grade A","Assistant Manager"], ["Banking","NABARD Grade B","Manager RDBS"],
+      ["Banking","SIDBI Grade A","Assistant Manager"], ["Banking","SEBI Grade A","Officer Legal / IT / Gen"],
+      ["Banking","LIC AAO","Asst. Administrative Officer"], ["Banking","LIC ADO","Apprentice Development Officer"],
+      ["Banking","LIC Assistant","Clerical Cadre"], ["Banking","NIACL AO","Administrative Officer"],
+      ["Banking","UIIC AO","Administrative Officer"],
+      ["Defence","AFCAT","Air Force Common Admission"], ["Defence","Army Agniveer GD","General Duty"],
+      ["Defence","Army Agniveer Technical","Technical Corps"], ["Defence","Army Agniveer Clerk / SKT","Store Keeper Tech"],
+      ["Defence","Navy Agniveer SSR","Senior Secondary Recruit"], ["Defence","Navy Agniveer MR","Matric Recruit"],
+      ["Defence","Airforce Agniveer X/Y","Science & Other Subjects"], ["Defence","Coast Guard Navik GD","General Duty"],
+      ["Defence","Coast Guard Navik DB","Domestic Branch"], ["Defence","Territorial Army","Officer Entry"],
+      ["Defence","CDS (OTA)","Officers Training Academy"], ["Defence","INET","Indian Navy Entrance Test"],
+      ["Defence","ACC","Army Cadet College"],
+      ["Judiciary","Supreme Court JCA","Junior Court Assistant"], ["Judiciary","High Court RO / ARO","Review Officer"],
+      ["Judiciary","AIBE","All India Bar Exam"], ["Judiciary","CLAT PG","LL.M & PSU Entry"],
+      ["Judiciary","Delhi Judicial Service","DJS Civil Judge"], ["Judiciary","UP PCS-J","UP Judicial Service"],
+      ["Judiciary","MP Civil Judge","MP Judiciary Entry"], ["Judiciary","Bihar Judiciary","BPSC Judicial Service"],
+      ["Judiciary","Rajasthan Judiciary","RJS Civil Judge"], ["Judiciary","Haryana Judiciary","HCS (Judicial Branch)"],
+      ["Judiciary","Maharashtra Judiciary","JMFC Civil Judge"], ["Judiciary","Gujarat Judiciary","Civil Judge"],
+      ["Judiciary","Uttarakhand Judiciary","UKPCS-J"], ["Judiciary","Jharkhand Judiciary","JPSC Civil Judge"],
+      ["State","MPPSC State Service","Madhya Pradesh PCS"], ["State","MPPSC Forest Service","MP Forest Ranger/ACF"],
+      ["State","MP Police Constable (PCRT)","MPESB Police"], ["State","MPSI (MP Sub-Inspector)","MP Police SI"],
+      ["State","UPPSC PCS","Uttar Pradesh PCS"], ["State","UPPSC RO / ARO","Review Officer UP"],
+      ["State","UPSSSC PET","UP Subordinate Preliminary"], ["State","UP Police Constable","UPPRPB Constable"],
+      ["State","BPSC CCE","Bihar Combined Civil"], ["State","BPSC TRE","Bihar Teacher Recruitment"],
+      ["State","RPSC RAS","Rajasthan Administrative"], ["State","Rajasthan CET","12th & Graduate Level"],
+      ["State","HPSC HCS","Haryana Civil Services"], ["State","Punjab PCS","PPSC Civil Services"],
+      ["State","UKPSC PCS","Uttarakhand PCS"], ["State","JPSC CCE","Jharkhand Civil Services"],
+      ["State","CGPSC SSE","Chhattisgarh State Service"], ["State","MPSC Rajyaseva","Maharashtra PCS"],
+      ["State","GPSC Class 1-2","Gujarat Administrative"], ["State","WBPSC WBCS","West Bengal Civil Service"],
+      ["State","OPSC OAS","Odisha Administrative"], ["State","APSC CCE","Assam Civil Services"],
+      ["State","TSPSC Group 1","Telangana State Service"], ["State","APPSC Group 1","Andhra Pradesh Service"],
+      ["State","KPSC KAS","Karnataka Administrative"], ["State","TNPSC Group 1","Tamil Nadu Civil Service"],
+      ["State","Kerala PSC KAS","Kerala Administrative"], ["State","HPPSC HPAS","Himachal Pradesh Admin"],
+      ["State","JKPSC KAS","Jammu & Kashmir Admin"], ["State","Goa PSC","Goa Civil Services"]
+    ];
+    const EXAMS_DB = EXAMS_RAW.map(([cat, name, sub], i) => ({ id: "ex" + i, cat, name, sub, archive: ARCHIVES[cat] || ARCHIVES.UPSC }));
+    document.getElementById("heroExamCount").textContent = EXAMS_DB.length;
+
+    const CAT_CLASS = { UPSC:"ec-upsc", SSC:"ec-ssc", Railway:"ec-rail", Banking:"ec-bank", Defence:"ec-def", Judiciary:"ec-jud", State:"ec-state" };
+    const EXAM_CATS = ["All", "UPSC", "SSC", "Railway", "Banking", "Defence", "Judiciary", "State"];
+    let activeExamCat = "All", selectedExam = null, activeSf = "syllabus", eqAns = {}, egTimer = null, egTime = 60, egScore = 0, egIdx = 0;
+
+    function getQuizBank(cat) {
+      const banks = {
+        UPSC: [
+          { q:"धन विधेयक (Money Bill) किस अनुच्छेद से संबंधित है?", opts:["108","110","112","123"], ans:1, exp:"अनुच्छेद 110 में धन विधेयक की परिभाषा है।" },
+          { q:"वित्त आयोग का गठन किस अनुच्छेद में है?", opts:["260","280","315","324"], ans:1, exp:"अनुच्छेद 280 के अंतर्गत राष्ट्रपति गठन करते हैं।" },
+          { q:"8वीं अनुसूची में कितनी भाषाएँ हैं?", opts:["18","20","22","24"], ans:2, exp:"कुल 22 अनुसूचित भाषाएँ शामिल हैं।" },
+          { q:"सिंधु घाटी का प्रसिद्ध बंदरगाह स्थल?", opts:["लोथल","कालीबंगा","रोपड़","बनावली"], ans:0, exp:"लोथल (गुजरात) मुख्य गोदीबाड़ा था।" }
+        ],
+        SSC: [
+          { q:"₹500 पर 20% लाभ का विक्रय मूल्य?", opts:["₹550","₹580","₹600","₹620"], ans:2, exp:"500 × 1.2 = ₹600।" },
+          { q:"विटामिन C की कमी से कौन-सा रोग?", opts:["रिकेट्स","स्कर्वी","बेरी-बेरी","रतौंधी"], ans:1, exp:"स्कर्वी रोग होता है।" },
+          { q:"मौलिक कर्तव्य किस संशोधन से जोड़े गए?", opts:["42वाँ","44वाँ","73वाँ","86वाँ"], ans:0, exp:"42वें संविधान संशोधन (1976) से।" },
+          { q:"मानव शरीर की सबसे बड़ी ग्रंथि?", opts:["थायरॉयड","अग्नाशय","यकृत (Liver)","पिट्यूटरी"], ans:2, exp:"यकृत सबसे बड़ी ग्रंथि है।" }
+        ],
+        Railway: [
+          { q:"विद्युत प्रतिरोध का SI मात्रक?", opts:["वाट","ओम","जूल","वोल्ट"], ans:1, exp:"ओम (Ω) प्रतिरोध का मात्रक है।" },
+          { q:"ध्वनि की चाल सर्वाधिक किसमें?", opts:["निर्वात","गैस","द्रव","ठोस"], ans:3, exp:"ठोस माध्यम में सर्वाधिक होती है।" },
+          { q:"पहली यात्री ट्रेन (1853) कहाँ चली?", opts:["दिल्ली-आगरा","बॉम्बे-ठाणे","हावड़ा-हुगली","पुणे-नासिक"], ans:1, exp:"16 अप्रैल 1853 को बॉम्बे से ठाणे।" },
+          { q:"RBC का औसत जीवनकाल?", opts:["60 दिन","90 दिन","120 दिन","180 दिन"], ans:2, exp:"लगभग 120 दिन।" }
+        ],
+        Banking: [
+          { q:"मौद्रिक नीति की समीक्षा कौन करता है?", opts:["SEBI","NABARD","RBI","IRDAI"], ans:2, exp:"RBI की MPC समिति।" },
+          { q:"IFSC कोड कितने अक्षरों/अंकों का है?", opts:["9","10","11","12"], ans:2, exp:"11 अल्फ़ान्यूमेरिक कैरेक्टर।" },
+          { q:"NABARD की स्थापना कब हुई?", opts:["1975","1982","1988","1992"], ans:1, exp:"12 जुलाई 1982।" },
+          { q:"CRR का पूर्ण रूप?", opts:["Cash Reserve Ratio","Credit Rate Ratio","Central Risk Rate","Current Reserve Ratio"], ans:0, exp:"Cash Reserve Ratio।" }
+        ],
+        Defence: [
+          { q:"कारगिल युद्ध का अभियान क्या था?", opts:["ऑपरेशन विजय","ऑपरेशन मेघदूत","ऑपरेशन ब्लू","ऑपरेशन शक्ति"], ans:0, exp:"ऑपरेशन विजय (1999)।" },
+          { q:"वायुसेना दिवस कब मनाया जाता है?", opts:["15 जनवरी","8 अक्टूबर","4 दिसंबर","26 जुलाई"], ans:1, exp:"8 अक्टूबर।" },
+          { q:"प्रकाश की निर्वात में चाल?", opts:["3×10⁶ m/s","3×10⁸ m/s","3×10⁵ m/s","3×10¹⁰ m/s"], ans:1, exp:"3 × 10⁸ m/s।" },
+          { q:"NDA अकादमी कहाँ है?", opts:["देहरादून","खड़कवासला (पुणे)","एझिमाला","कोच्चि"], ans:1, exp:"खड़कवासला, पुणे।" }
+        ],
+        Judiciary: [
+          { q:"मौलिक अधिकार किस भाग में हैं?", opts:["भाग II","भाग III","भाग IV","भाग V"], ans:1, exp:"भाग III (अनुच्छेद 12–35)।" },
+          { q:"अनुच्छेद 32 को 'संविधान की आत्मा' किसने कहा?", opts:["गांधी जी","नेहरू जी","डॉ. अंबेडकर","पटेल जी"], ans:2, exp:"डॉ. बी.आर. अंबेडकर।" },
+          { q:"सर्वोच्च न्यायालय 'अभिलेख न्यायालय' है?", opts:["124","129","136","143"], ans:1, exp:"अनुच्छेद 129।" },
+          { q:"राष्ट्रपति सलाहकारी अधिकारिता?", opts:["141","142","143","144"], ans:2, exp:"अनुच्छेद 143।" }
+        ]
+      };
+      return banks[cat] || banks.UPSC;
+    }
+
+    function renderExamCatPills() {
+      document.getElementById("examCatPills").innerHTML = EXAM_CATS.map(c => {
+        const cnt = c === "All" ? EXAMS_DB.length : EXAMS_DB.filter(x => x.cat === c).length;
+        const label = c === "State" ? `State PCS & Police (${cnt})` : (c === "All" ? `All ${cnt}` : `${c} (${cnt})`);
+        return `<button type="button" class="pill ${c===activeExamCat?"active":""}" onclick="activeExamCat='${c}';renderExamCatPills();renderExamDir();">${label}</button>`;
+      }).join("");
+    }
+    function renderExamDir() {
+      const q = ((document.getElementById("examSearchInput").value || "") + " " + gQuery).trim().toLowerCase();
+      const filtered = EXAMS_DB.filter(e => (activeExamCat === "All" || e.cat === activeExamCat) && (!q || `${e.name} ${e.sub} ${e.cat}`.toLowerCase().includes(q)));
+      document.getElementById("examShowingBadge").textContent = `Showing ${filtered.length} of ${EXAMS_DB.length} exams`;
+      document.getElementById("examDirGrid").innerHTML = filtered.length ? filtered.map(e => `
+        <div class="exam-card ${selectedExam?.id===e.id?"selected":""}" onclick="openExam('${e.id}')">
+          <div class="exam-card-top">
+            <span class="ec-cat ${CAT_CLASS[e.cat]||"ec-state"}">${e.cat}</span>
+            <span style="color:var(--muted)">5 Folders</span>
+          </div>
+          <h4>${e.name}</h4>
+          <small>${e.sub}</small>
+        </div>`).join("") : `<p style="color:var(--muted);grid-column:1/-1;">No exams matched your filter.</p>`;
+    }
+    function openExam(id) {
+      clearInterval(egTimer);
+      selectedExam = EXAMS_DB.find(e => e.id === id);
+      eqAns = {}; activeSf = "syllabus";
+      document.getElementById("explorerPanel").classList.add("open");
+      document.querySelectorAll(".sf-tab").forEach(b => b.classList.toggle("active", b.dataset.sf === "syllabus"));
+      renderExamDir(); renderExplorerBody();
+      document.getElementById("explorerPanel").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+    function closeExplorer() { clearInterval(egTimer); selectedExam = null; document.getElementById("explorerPanel").classList.remove("open"); renderExamDir(); }
+    function setSubfolder(sf) { clearInterval(egTimer); activeSf = sf; document.querySelectorAll(".sf-tab").forEach(b => b.classList.toggle("active", b.dataset.sf === sf)); renderExplorerBody(); }
+    function renderExplorerBody() {
+      if (!selectedExam) return;
+      document.getElementById("explorerCrumb").innerHTML = `📁 ${selectedExam.cat} / <span>${selectedExam.name}</span> / ${activeSf.toUpperCase()}`;
+      document.getElementById("explorerArchiveLink").href = selectedExam.archive;
+      const body = document.getElementById("explorerBody");
+      if (activeSf === "syllabus") {
+        body.innerHTML = `<div class="syl-grid">
+          <div class="syl-card"><h4>Core Subjects — ${selectedExam.name}</h4><ul>
+            <li>General Awareness, Current Affairs (2025–2026) &amp; Static GK</li>
+            <li>Quantitative Aptitude / Mathematics &amp; Data Interpretation</li>
+            <li>Logical Reasoning, Analytical Ability &amp; Comprehension</li>
+          </ul></div>
+          <div class="syl-card"><h4>Recommended Foundation</h4><ul>
+            <li>NCERT Class 6–12 &amp; Last 10 Years Official PYQs</li>
+            <li>Official Notification &amp; Subject-wise Weightage Check</li>
+          </ul></div></div>`;
+      } else if (activeSf === "pattern") {
+        body.innerHTML = `<div class="table-wrap"><table class="pat-table">
+          <thead><tr><th>Stage</th><th>Format</th><th>Key Focus</th><th>Negative Marking</th></tr></thead>
+          <tbody>
+            <tr><td>Stage 1</td><td>Objective MCQ</td><td>Speed &amp; Screening</td><td>As per board notice</td></tr>
+            <tr><td>Stage 2</td><td>Mains / CBT-2</td><td>Depth &amp; Merit</td><td>As per official notice</td></tr>
+            <tr><td>Stage 3</td><td>Interview / Skill</td><td>Final Selection</td><td>N/A</td></tr>
+          </tbody></table></div>`;
+      } else if (activeSf === "pyqs") {
+        const custom = getCustomLinks().filter(x => x.cat === selectedExam.cat);
+        body.innerHTML = `<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <a class="btn btn-edu" href="${selectedExam.archive}" target="_blank" rel="noopener noreferrer">Official ${selectedExam.cat} Archive ↗</a>
+          <button type="button" class="btn btn-outline" onclick="openLinkManager()">+ Add Custom ${selectedExam.cat} PDF</button>
+        </div>${custom.map(c => `<div class="mgr-item"><span><strong>${c.title}</strong> (${c.year})</span><a class="mini-btn" style="background:var(--edu)" href="${c.url}" target="_blank" rel="noopener noreferrer">Open ↗</a></div>`).join("")}`;
+      } else if (activeSf === "quiz") {
+        const qs = getQuizBank(selectedExam.cat);
+        body.innerHTML = `<div class="q-grid">${qs.map((q, qi) => {
+          const ch = eqAns[qi], isDone = ch !== undefined;
+          return `<div class="q-card"><strong style="font-size:13.5px;">Q${qi+1}. ${q.q}</strong>${q.opts.map((o, oi) => `<button type="button" class="opt-btn ${isDone?(oi===q.ans?"correct":(oi===ch?"wrong":"")):""}" ${isDone?"disabled":""} onclick="eqAns[${qi}]=${oi};beep(${oi===q.ans?660:220},0.08);renderExplorerBody();">${o}</button>`).join("")}${isDone?`<div class="q-exp">${q.exp}</div>`:""}</div>`;
+        }).join("")}</div>`;
+      } else {
+        body.innerHTML = `<div style="background:linear-gradient(135deg,#0b1f3a,#2c1654);color:#fff;border-radius:12px;padding:18px;text-align:center;">
+          <div style="display:flex;justify-content:space-around;font-weight:800;margin-bottom:12px;"><span>⏱ <strong id="egTime">60</strong>s</span><span>⭐ Score: <strong id="egScore">0</strong></span></div>
+          <div id="egStage"><button type="button" class="btn btn-gold" onclick="startExamGame()">Start ${selectedExam.cat} 60s Challenge</button></div></div>`;
+      }
+    }
+    function startExamGame() {
+      clearInterval(egTimer); egTime = 60; egScore = 0; egIdx = 0; renderEgQ();
+      egTimer = setInterval(() => {
+        egTime--; const t = document.getElementById("egTime"); if (t) t.textContent = egTime;
+        if (egTime <= 0) { clearInterval(egTimer); const s = document.getElementById("egStage"); if (s) s.innerHTML = `<h3 style="color:#fde047;">Score: ${egScore}</h3><button type="button" class="btn btn-gold" onclick="startExamGame()">Play Again</button>`; }
+      }, 1000);
+    }
+    function renderEgQ() {
+      const qs = getQuizBank(selectedExam.cat), q = qs[egIdx % qs.length];
+      document.getElementById("egStage").innerHTML = `<div style="font-size:16px;font-weight:800;color:#fde047;margin-bottom:12px;">${q.q}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:520px;margin:0 auto;">${q.opts.map((o, i) => `<button type="button" class="g-btn" style="background:rgba(255,255,255,0.14)" onclick="egPick(${i},${q.ans})">${o}</button>`).join("")}</div>`;
+    }
+    function egPick(i, ans) { if (i === ans) { egScore += 10; beep(700, 0.07); } else beep(200, 0.1); const sc = document.getElementById("egScore"); if (sc) sc.textContent = egScore; egIdx++; if (egTime > 0) renderEgQ(); }
+
+    /* ========= 2 & 3. NCERT ========= */
+    const NCERT_9_12 = [
+      { c:9, sHi:"गणित", sEn:"Maths", tHi:"गणित (कक्षा 9)", tEn:"Mathematics IX", sum:"Number Systems, Polynomials, Geometry.", qa:"(a+b)² = a² + 2ab + b²" },
+      { c:9, sHi:"विज्ञान", sEn:"Science", tHi:"विज्ञान (कक्षा 9)", tEn:"Science IX", sum:"Atoms, Force, Motion & Gravitation.", qa:"F = m × a" },
+      { c:10, sHi:"गणित", sEn:"Maths", tHi:"गणित (कक्षा 10)", tEn:"Mathematics X", sum:"Real Numbers, Quadratics, Trigonometry.", qa:"sin²θ + cos²θ = 1" },
+      { c:10, sHi:"विज्ञान", sEn:"Science", tHi:"विज्ञान (कक्षा 10)", tEn:"Science X", sum:"Chemical Reactions, Electricity, Optics.", qa:"Ohm's Law: V = I × R" },
+      { c:11, sHi:"भौतिकी", sEn:"Physics", tHi:"भौतिकी भाग 1 & 2", tEn:"Physics I & II", sum:"Kinematics, Laws of Motion, Waves.", qa:"K = ½mv²" },
+      { c:12, sHi:"अर्थशास्त्र", sEn:"Economy", tHi:"समष्टि अर्थशास्त्र", tEn:"Macroeconomics", sum:"GDP, Money, Banking & Budget.", qa:"GDP = C + I + G + (X − M)" }
+    ];
+    let cls912 = 9, med912 = "hi";
+    function setClass912(c, btn) { cls912 = c; document.querySelectorAll("#tabs912 .pill").forEach(b => b.classList.remove("active")); btn.classList.add("active"); render912(); }
+    function setMed912(m) { med912 = m; document.getElementById("m912Hi").classList.toggle("active", m==="hi"); document.getElementById("m912En").classList.toggle("active", m==="en"); render912(); }
+    function render912() {
+      const list = NCERT_9_12.filter(b => b.c === cls912 && (!gQuery || `${b.tHi} ${b.tEn} ${b.sum}`.toLowerCase().includes(gQuery)));
+      document.getElementById("grid912").innerHTML = (list.length ? list : NCERT_9_12.slice(0,2)).map(b => `<div class="book-card">
+        <div><div class="book-top"><span class="cls-badge">Class ${b.c}</span><span class="sub-tag">${med912==="hi"?b.sHi:b.sEn}</span></div>
+        <h4>${med912==="hi"?b.tHi:b.tEn}</h4><div class="book-note">${b.sum}</div></div>
+        <div class="book-actions">
+          <a class="mini-btn" style="background:var(--edu)" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">Official PDF ↗</a>
+          <button type="button" class="mini-btn" style="background:var(--ent)" onclick="openModal('Class ${b.c} Solutions','${b.tEn}','<p><strong>Summary:</strong> ${b.sum}</p><p><strong>Key Answer:</strong> ${b.qa}</p>',false)">Solutions</button>
+        </div></div>`).join("");
+    }
+    const CLASS_1_8 = {
+      1:[["गणित","Maths"],["हिन्दी","Hindi"],["अंग्रेज़ी","English"],["पर्यावरण","EVS"]],
+      2:[["गणित","Maths"],["हिन्दी","Hindi"],["अंग्रेज़ी","English"],["पर्यावरण","EVS"]],
+      3:[["गणित","Maths"],["हिन्दी","Hindi"],["अंग्रेज़ी","English"],["EVS","EVS"]],
+      4:[["गणित","Maths"],["हिन्दी","Hindi"],["अंग्रेज़ी","English"],["EVS","EVS"]],
+      5:[["गणित","Maths"],["रिमझिम","Hindi"],["Marigold","English"],["EVS","EVS"]],
+      6:[["इतिहास","History"],["भूगोल","Geography"],["विज्ञान","Science"],["गणित","Maths"]],
+      7:[["इतिहास","History"],["भूगोल","Geography"],["विज्ञान","Science"],["गणित","Maths"]],
+      8:[["इतिहास","History"],["भूगोल","Geography"],["विज्ञान","Science"],["गणित","Maths"]]
+    };
+    let cls18 = 1, med18 = "hi";
+    function render18Pills() { document.getElementById("pills18").innerHTML = [1,2,3,4,5,6,7,8].map(c => `<button type="button" class="pill ${c===cls18?"active-ent":""}" onclick="cls18=${c};render18Pills();render18Grid();">Class ${c}</button>`).join(""); }
+    function setMed18(m) { med18 = m; document.getElementById("m18Hi").classList.toggle("active", m==="hi"); document.getElementById("m18En").classList.toggle("active", m==="en"); render18Grid(); }
+    function render18Grid() {
+      document.getElementById("grid18").innerHTML = CLASS_1_8[cls18].map(([hi, en]) => `<div class="book-card">
+        <div><div class="book-top"><span class="cls-badge">Class ${cls18}</span><span class="sub-tag">NCERT</span></div>
+        <h4>${med18==="hi"?hi:en}</h4><div class="book-note">Foundation Textbook</div></div>
+        <div class="book-actions single"><a class="mini-btn" style="background:var(--navy)" href="https://ncert.nic.in/textbook.php" target="_blank" rel="noopener noreferrer">Official PDF ↗</a></div></div>`).join("");
+    }
+
+    /* ========= 4. TEMPLATES, DAILY FREE CA & REAL GAMES ========= */
+    const TEMPLATES = [
+      { title:"📢 Exam Date Alert", text:"genZnexis Alert: Check official exam dates & syllabus on genZnexis. Practice free daily CA & 10-Mock Packs (₹99)." },
+      { title:"🪪 Admit Card Notice", text:"Admit Card Update: Download from official portal only. Verify registration ID & exam center instructions." },
+      { title:"📰 Weekly/Monthly CA (₹49/₹99)", text:"genZnexis Current Affairs PDF: Weekly ₹49 & Monthly ₹99 editions with crisp MCQs for UPSC/SSC/State PCS." }
+    ];
+    function renderTemplates() {
+      document.getElementById("tplGrid").innerHTML = TEMPLATES.map((t, i) => `<div class="tpl-card">
+        <strong style="font-size:13px;">${t.title}</strong>
+        <div class="tpl-text">${t.text}</div>
+        <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:12px;" onclick="copyText(TEMPLATES[${i}].text,'Template copied!')">Copy Format</button>
+      </div>`).join("");
+    }
+    function openDailyFreeQuiz() {
+      openModal("Free Daily CA", "Daily Free 5-MCQ Revision (18 Dec 2026)", `
+        <ol style="padding-left:18px;font-size:14px;">
+          <li><strong>ISRO</strong> cryogenic tests boost heavy-lift payload capacity.</li>
+          <li><strong>RBI</strong> reviews monetary policy via MPC.</li>
+          <li><strong>Article 110</strong> defines Money Bill in India.</li>
+          <li><strong>NABARD</strong> was founded in 1982.</li>
+          <li><strong>8th Schedule</strong> lists 22 scheduled languages.</li>
+        </ol>`, false);
+    }
+    const CA_LIST = [
+      { id:"c1", cat:"Science & Tech", date:"18 Dec 2026", title:"ISRO सेमी-क्रायोजेनिक इंजन हॉट टेस्ट अपडेट", desc:"भारी प्रक्षेपण यानों की पेलोड क्षमता बढ़ाने हेतु महत्वपूर्ण प्रगति।" },
+      { id:"c2", cat:"National", date:"17 Dec 2026", title:"ग्रामीण ई-लाइब्रेरी एवं डिजिटल अध्ययन केंद्र", desc:"छात्रों के लिए निःशुल्क ई-बुक्स एवं परीक्षा सामग्री विस्तार।" },
+      { id:"c3", cat:"Economy", date:"16 Dec 2026", title:"UPI ग्लोबल नेटवर्क में नए देशों की साझेदारी", desc:"भारत की डिजिटल भुगतान प्रणाली का अंतरराष्ट्रीय विस्तार।" },
+      { id:"c4", cat:"Sports", date:"15 Dec 2026", title:"राष्ट्रीय युवा एथलेटिक्स चैंपियनशिप 2026", desc:"ट्रैक और फील्ड स्पर्धाओं में युवाओं के नए रिकॉर्ड।" }
+    ];
+    let caSaved = new Set();
+    function toggleCaSave(id) { if (caSaved.has(id)) caSaved.delete(id); else caSaved.add(id); document.getElementById("caSavedBadge").textContent = `🔖 Saved: ${caSaved.size}`; renderCa(); }
+    function renderCa() {
+      const list = CA_LIST.filter(x => !gQuery || `${x.title} ${x.desc}`.toLowerCase().includes(gQuery));
+      document.getElementById("caGrid").innerHTML = list.map(x => `<div class="ca-card">
+        <div class="ca-top"><span class="ca-cat">${x.cat}</span><span style="color:var(--muted)">📅 ${x.date}</span></div>
+        <h4 style="margin:0;font-size:14.5px;">${x.title}</h4><p style="margin:0;font-size:13px;color:var(--muted);">${x.desc}</p>
+        <button type="button" class="save-btn ${caSaved.has(x.id)?"saved":""}" onclick="toggleCaSave('${x.id}')">${caSaved.has(x.id)?"Saved ★":"Bookmark ☆"}</button></div>`).join("");
+    }
+
+    /* ---- GAMES ---- */
+    function switchGame(name, btn) {
+      document.querySelectorAll("#gameTabs .pill").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      document.querySelectorAll(".game-pane").forEach(p => p.classList.remove("active")); document.getElementById("pane-" + name).classList.add("active");
+    }
+    const snCanvas = document.getElementById("snakeCanvas"), snCtx = snCanvas.getContext("2d");
+    const SN_SIZE = 16, SN_CELL = 20;
+    let snBody = [], snVec = {x:1,y:0}, snNext = {x:1,y:0}, snFood = {x:10,y:10}, snScore = 0, snTimer = null, snRunning = false, snPaused = false;
+    document.getElementById("snBest").textContent = localStorage.getItem("gnz_sn_best") || 0;
+    function snPlaceFood() { do { snFood = {x:Math.floor(Math.random()*SN_SIZE),y:Math.floor(Math.random()*SN_SIZE)}; } while (snBody.some(p=>p.x===snFood.x&&p.y===snFood.y)); }
+    function snDraw() {
+      snCtx.fillStyle="#07121e"; snCtx.fillRect(0,0,320,320);
+      snCtx.fillStyle="#ef4444"; snCtx.fillRect(snFood.x*SN_CELL+2,snFood.y*SN_CELL+2,SN_CELL-4,SN_CELL-4);
+      snBody.forEach((p,i)=>{ snCtx.fillStyle=i===0?"#4ade80":"#16a34a"; snCtx.fillRect(p.x*SN_CELL+1,p.y*SN_CELL+1,SN_CELL-2,SN_CELL-2); });
+    }
+    function snStart() {
+      clearInterval(snTimer); snBody=[{x:8,y:8},{x:7,y:8},{x:6,y:8}]; snVec=snNext={x:1,y:0}; snScore=0; snRunning=true; snPaused=false;
+      document.getElementById("snScore").textContent=0; document.getElementById("snState").textContent="PLAYING";
+      snPlaceFood(); snDraw(); beep(520,0.06); snTimer=setInterval(snTick,130);
+    }
+    function snTick() {
+      if (!snRunning||snPaused) return; snVec=snNext;
+      const head={x:snBody[0].x+snVec.x,y:snBody[0].y+snVec.y};
+      if (head.x<0||head.y<0||head.x>=SN_SIZE||head.y>=SN_SIZE||snBody.some(p=>p.x===head.x&&p.y===head.y)) { snOut("Collision! OUT / Game Over"); return; }
+      snBody.unshift(head);
+      if (head.x===snFood.x&&head.y===snFood.y) { snScore+=10; document.getElementById("snScore").textContent=snScore; beep(780,0.07); snPlaceFood(); } else snBody.pop();
+      snDraw();
+    }
+    function snOut(r) { clearInterval(snTimer); snRunning=false; snPaused=false; const b=Math.max(snScore,Number(localStorage.getItem("gnz_sn_best")||0)); localStorage.setItem("gnz_sn_best",b); document.getElementById("snBest").textContent=b; document.getElementById("snState").textContent="OUT"; document.getElementById("snStatus").textContent=`❌ ${r} — Score: ${snScore}`; beep(180,0.2,"sawtooth"); }
+    function snTogglePause() { if (!snRunning) return; snPaused=!snPaused; document.getElementById("snState").textContent=snPaused?"PAUSED":"PLAYING"; }
+    function snDir(dx,dy) { if (snVec.x===-dx&&snVec.y===-dy) return; snNext={x:dx,y:dy}; }
+    snDraw();
+
+    const UNI = {P:"♙",R:"♖",N:"♘",B:"♗",Q:"♕",K:"♔",p:"♟",r:"♜",n:"♞",b:"♝",q:"♛",k:"♚"};
+    let chB=[],chTurn="w",chSel=null,chMoves=[],chCap=0,chOver=false,chPaused=false;
+    const isW=p=>p&&p===p.toUpperCase(), isB=p=>p&&p===p.toLowerCase();
+    function chInit() { chB=[["r","n","b","q","k","b","n","r"],["p","p","p","p","p","p","p","p"],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null],["P","P","P","P","P","P","P","P"],["R","N","B","Q","K","B","N","R"]]; chTurn="w"; chSel=null; chMoves=[]; chCap=0; chOver=false; chPaused=false; document.getElementById("chState").textContent="ACTIVE"; document.getElementById("chCap").textContent=0; chRender(); }
+    function chGen(r,c,b){const p=b[r][c];if(!p)return[];const w=isW(p),t=p.toLowerCase(),m=[];const add=(nr,nc)=>{if(nr<0||nr>7||nc<0||nc>7)return false;const d=b[nr][nc];if(!d){m.push([nr,nc]);return true;}if((w&&isB(d))||(!w&&isW(d)))m.push([nr,nc]);return false;};if(t==="p"){const d=w?-1:1,sr=w?6:1;if(r+d>=0&&r+d<=7&&!b[r+d][c]){m.push([r+d,c]);if(r===sr&&!b[r+2*d][c])m.push([r+2*d,c]);}[[r+d,c-1],[r+d,c+1]].forEach(([nr,nc])=>{if(nr>=0&&nr<=7&&nc>=0&&nc<=7&&b[nr][nc]&&((w&&isB(b[nr][nc]))||(!w&&isW(b[nr][nc]))))m.push([nr,nc]);});}else if(t==="n")[[-2,-1],[-2,1],[-1,-2],[-1,2],[1,-2],[1,2],[2,-1],[2,1]].forEach(([dr,dc])=>add(r+dr,c+dc));else if(t==="k"){for(let dr=-1;dr<=1;dr++)for(let dc=-1;dc<=1;dc++)if(dr||dc)add(r+dr,c+dc);}else{const dirs=[];if(t==="r"||t==="q")dirs.push([1,0],[-1,0],[0,1],[0,-1]);if(t==="b"||t==="q")dirs.push([1,1],[1,-1],[-1,1],[-1,-1]);dirs.forEach(([dr,dc])=>{for(let i=1;i<8;i++)if(!add(r+dr*i,c+dc*i))break;});}return m;}
+    function chRender(){const el=document.getElementById("chessBoard");el.innerHTML="";for(let r=0;r<8;r++)for(let c=0;c<8;c++){const sq=document.createElement("div");sq.className="sq "+((r+c)%2===0?"light":"dark");if(chSel&&chSel[0]===r&&chSel[1]===c)sq.classList.add("sel");if(chMoves.some(([mr,mc])=>mr===r&&mc===c))sq.classList.add("hint");sq.textContent=chB[r][c]?UNI[chB[r][c]]:"";sq.onclick=()=>chClick(r,c);el.appendChild(sq);}}
+    function chDoMove(r1,c1,r2,c2){const target=chB[r2][c2];if(target){chCap++;document.getElementById("chCap").textContent=chCap;}let piece=chB[r1][c1];if(piece==="P"&&r2===0)piece="Q";if(piece==="p"&&r2===7)piece="q";chB[r2][c2]=piece;chB[r1][c1]=null;if(target==="k"){chEnd("Checkmate! You Win 🏆");return;}if(target==="K"){chEnd("OUT! Black captured King");return;}chTurn=chTurn==="w"?"b":"w";document.getElementById("chTurn").textContent=chTurn==="w"?"White (You)":"Black (AI)";chSel=null;chMoves=[];chRender();if(chTurn==="b"&&!chOver)setTimeout(chAiMove,400);}
+    function chClick(r,c){if(chOver||chPaused||chTurn!=="w")return;if(chSel&&chMoves.some(([mr,mc])=>mr===r&&mc===c)){chDoMove(chSel[0],chSel[1],r,c);return;}if(isW(chB[r][c])){chSel=[r,c];chMoves=chGen(r,c,chB);chRender();}else{chSel=null;chMoves=[];chRender();}}
+    function chAiMove(){if(chOver||chPaused)return;const all=[];for(let r=0;r<8;r++)for(let c=0;c<8;c++)if(isB(chB[r][c]))chGen(r,c,chB).forEach(([nr,nc])=>all.push({r,c,nr,nc,cap:chB[nr][nc]?1:0}));if(!all.length){chEnd("Stalemate!");return;}all.sort((a,b)=>b.cap-a.cap);const p=all[0].cap?all[0]:all[Math.floor(Math.random()*all.length)];chDoMove(p.r,p.c,p.nr,p.nc);}
+    function chEnd(m){chOver=true;document.getElementById("chState").textContent="OUT";document.getElementById("chStatus").textContent=m;chRender();}
+    function chResign(){if(!chOver)chEnd("🏳 Resigned / OUT");}
+    function chPauseToggle(){if(!chOver){chPaused=!chPaused;document.getElementById("chState").textContent=chPaused?"PAUSED":"ACTIVE";}}
+    chInit();
+
+    const LD_COLORS=["#ef4444","#22c55e","#eab308","#3b82f6"],LD_NAMES=["Red (You)","Green (AI)","Yellow (AI)","Blue (AI)"],LD_SAFE=new Set([0,6,12,18,23]);
+    let ldPos=[0,0,0,0],ldTurn=0,ldOver=false,ldPaused=false;
+    function ldInit(){ldPos=[0,0,0,0];ldTurn=0;ldOver=false;ldPaused=false;document.getElementById("ldState").textContent="ACTIVE";document.getElementById("ldTurn").textContent=LD_NAMES[0];document.getElementById("ludoDice").textContent="🎲";ldRender();}
+    function ldRender(){const t=document.getElementById("ludoTrack");t.innerHTML="";for(let i=0;i<24;i++){const c=document.createElement("div");c.className="l-cell"+(LD_SAFE.has(i)?" safe":"");c.innerHTML=`<span style="position:absolute;top:1px;left:3px;font-size:8px;">${i}</span>`;ldPos.forEach((p,pi)=>{if(p===i){const tok=document.createElement("span");tok.className="l-tok";tok.style.background=LD_COLORS[pi];c.appendChild(tok);}});t.appendChild(c);}document.getElementById("ludoPlayers").innerHTML=LD_NAMES.map((n,i)=>`<div class="lp-card ${i===ldTurn?"active":""}"><span class="l-tok" style="background:${LD_COLORS[i]};vertical-align:middle;margin-right:4px;"></span><strong>${n}</strong><br/>Pos: ${ldPos[i]}/23</div>`).join("");}
+    function ldRoll(){if(ldOver||ldPaused)return;const d=Math.floor(Math.random()*6)+1;document.getElementById("ludoDice").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][d-1];ldPos[ldTurn]=Math.min(23,ldPos[ldTurn]+d);const np=ldPos[ldTurn];if(!LD_SAFE.has(np))ldPos.forEach((p,pi)=>{if(pi!==ldTurn&&p===np)ldPos[pi]=0;});if(np===23){ldOver=true;document.getElementById("ldState").textContent="FINISHED";document.getElementById("ldStatus").textContent=`🏆 ${LD_NAMES[ldTurn]} WINS!`;ldRender();return;}ldTurn=(ldTurn+1)%4;document.getElementById("ldTurn").textContent=LD_NAMES[ldTurn];ldRender();if(ldTurn!==0&&!ldOver)setTimeout(ldRoll,600);}
+    function ldPauseToggle(){if(!ldOver){ldPaused=!ldPaused;document.getElementById("ldState").textContent=ldPaused?"PAUSED":"ACTIVE";}}
+    function ldForfeit(){ldOver=true;document.getElementById("ldState").textContent="OUT";document.getElementById("ldStatus").textContent="⛔ Forfeited / OUT!";}
+    ldInit();
+
+    const SD_SOL="534678912672195348198342567859761423426853791713924856961537284287419635345286179";
+    const SD_PUZ={easy:"530070000600195000098000060800060003400803001700020006060000280000419005000080079",med:"530070000600195000098000000800060003400803000700020006060000280000419000000080079",hard:"030070000600105000098000000800060003400003000700020006060000200000410000000080070"};
+    let sdCur=[],sdFixed=[],sdSel=-1,sdMist=0,sdOver=false,sdPaused=false,sdSec=0,sdTimer=null;
+    function sdInit(){clearInterval(sdTimer);const puz=SD_PUZ[document.getElementById("sdDiff").value]||SD_PUZ.easy;sdCur=puz.split("").map(Number);sdFixed=sdCur.map(v=>v!==0);sdSel=-1;sdMist=0;sdOver=false;sdPaused=false;sdSec=0;document.getElementById("sdMistakes").textContent="0/3";document.getElementById("sdStatus").textContent="3 mistakes = OUT!";sdTimer=setInterval(()=>{if(sdOver||sdPaused)return;sdSec++;document.getElementById("sdTime").textContent=`${String(Math.floor(sdSec/60)).padStart(2,"0")}:${String(sdSec%60).padStart(2,"0")}`;},1000);sdRender();}
+    function sdRender(){const g=document.getElementById("sudokuGrid");g.innerHTML="";sdCur.forEach((v,i)=>{const r=Math.floor(i/9),c=i%9,d=document.createElement("div");d.className="sd-cell"+(c===2||c===5?" b-right":"")+(r===2||r===5?" b-bot":"")+(sdFixed[i]?" fixed":"")+(i===sdSel?" sel":"");if(v!==0&&!sdFixed[i]&&String(v)!==SD_SOL[i])d.classList.add("err");d.textContent=v||"";d.onclick=()=>{if(!sdOver&&!sdPaused){sdSel=i;sdRender();}};g.appendChild(d);});}
+    function sdInput(n){if(sdOver||sdPaused||sdSel<0||sdFixed[sdSel])return;sdCur[sdSel]=n;if(String(n)!==SD_SOL[sdSel]){sdMist++;document.getElementById("sdMistakes").textContent=`${sdMist}/3`;if(sdMist>=3)sdOut("3 Mistakes! OUT / Game Over");}else if(sdCur.join("")===SD_SOL){sdOver=true;document.getElementById("sdStatus").textContent="🏆 Sudoku Solved!";}sdRender();}
+    function sdHint(){if(sdOver||sdPaused)return;const idx=sdCur.findIndex((v,i)=>!sdFixed[i]&&String(v)!==SD_SOL[i]);if(idx>=0){sdCur[idx]=Number(SD_SOL[idx]);sdSel=idx;sdRender();}}
+    function sdErase(){if(!sdOver&&sdSel>=0&&!sdFixed[sdSel]){sdCur[sdSel]=0;sdRender();}}
+    function sdPauseToggle(){if(!sdOver)sdPaused=!sdPaused;}
+    function sdOut(m){sdOver=true;document.getElementById("sdStatus").textContent=`❌ ${m}`;sdRender();}
+    document.getElementById("sdNumpad").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button type="button" onclick="sdInput(${n})">${n}</button>`).join("")+`<button type="button" onclick="sdErase()">⌫</button>`;
+    sdInit();
+
+    /* ========= 5. STORIES ========= */
+    const STORIES = [
+      { genre:"Inspirational", bg:"linear-gradient(135deg,#0b63e5,#122d52)", title:"लालटेन की लौ", meta:"हिन्दी लघु कथा • 3 min", preview:"एक छोटे से गाँव में बिजली न होने के बावजूद आरव हर रात लालटेन के नीचे पढ़ता था...", full:`<p>एक छोटे से गाँव में बिजली न होने के बावजूद आरव हर रात एक पुरानी लालटेन के नीचे अपनी किताबें खोलता था। मेहनत कभी अँधेरे में नहीं खोती।</p>` },
+      { genre:"Classic Drama", bg:"linear-gradient(135deg,#9a3412,#c2410c)", title:"पुरानी हवेली का फ़ैसला", meta:"प्रेमचंद शैली • 4 min", preview:"चौपाल पर आज गाँव के सभी बड़े-बुज़ुर्ग एकत्र थे। मसला भरोसे का था...", full:`<p>मसला एक छोटे से खेत की मेड़ का नहीं, बल्कि पीढ़ियों पुराने भरोसे का था।</p>` },
+      { genre:"Mystery", bg:"linear-gradient(135deg,#4c1d95,#7c18c4)", title:"The Midnight Library Key", meta:"English Story • 3 min", preview:"Every Tuesday at 11:58 PM, the brass key began to vibrate...", full:`<p>Stepping behind the astronomy shelf, Maya found a spiral staircase leading to a quiet reading room.</p>` }
+    ];
+    let readerFont = 15.5;
+    function renderStories() {
+      const list = STORIES.filter(s => !gQuery || `${s.title} ${s.genre}`.toLowerCase().includes(gQuery));
+      document.getElementById("storyGrid").innerHTML = list.map((s,i)=>`<div class="story-card"><div class="story-cover" style="background:${s.bg}"><span class="story-genre">${s.genre}</span><h3>${s.title}</h3></div><div class="story-body"><div><small style="color:var(--muted);font-weight:700;">${s.meta}</small><p style="margin:6px 0 0;font-size:13px;">${s.preview}</p></div><button type="button" class="btn btn-edu" style="width:100%" onclick="openStory(${i})">Read Story →</button></div></div>`).join("");
+    }
+    function openStory(i){readerFont=15.5;setReaderTheme("light");openModal(STORIES[i].genre,STORIES[i].title,STORIES[i].full,true);document.getElementById("modalBody").style.fontSize=readerFont+"px";}
+    function setReaderFont(d){readerFont=Math.min(22,Math.max(13,readerFont+d*1.5));document.getElementById("modalBody").style.fontSize=readerFont+"px";}
+    function setReaderTheme(m){const b=document.getElementById("modalBox");b.classList.remove("sepia","dark");if(m!=="light")b.classList.add(m);["Light","Sepia","Dark"].forEach(k=>document.getElementById("rt"+k)?.classList.toggle("active",k.toLowerCase()===m));}
+
+    /* ========= 6. NO-CODE STOREFRONT & 10-VOICE SPOKEN AI ========= */
+    const STORE_KEY = "gnz_store_items_v1", PUR_KEY = "gnz_store_purchases_v1";
+    const DEFAULT_STORE = [
+      { id:"ca-wk", title:"Weekly Current Affairs PDF", exam:"All Exams", price:49, rights:"genZnexis Original", checkout:"", sample:"7-day compilation + key MCQ revision sheet." },
+      { id:"ca-mo", title:"Monthly Current Affairs PDF", exam:"All Exams", price:99, rights:"genZnexis Original", checkout:"", sample:"Full month magazine + editorial summary." },
+      { id:"mock-10", title:"10-Mock Test Pack (Any Language)", exam:"Selected Exam", price:99, rights:"genZnexis Original", checkout:"", sample:"10 full/sectional mocks with timer & answer key." },
+      { id:"bk-upsc", title:"Indian Polity Partner Notes", exam:"UPSC / State PCS", price:199, rights:"Authorized Reseller", checkout:"", sample:"Sample Ch-1: Historical Background & Preamble." },
+      { id:"bk-ssc", title:"Quantitative Aptitude Guide", exam:"SSC / Railway", price:249, rights:"Affiliate Link", checkout:"", sample:"Sample: Percentage & Ratio shortcuts." }
+    ];
+    function getStore(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY));return Array.isArray(d)&&d.length?d:DEFAULT_STORE;}catch{return DEFAULT_STORE;}}
+    function saveStore(d){localStorage.setItem(STORE_KEY,JSON.stringify(d));}
+    function getPurchases(){try{return JSON.parse(localStorage.getItem(PUR_KEY)||"[]");}catch{return[];}}
+    function updatePurchaseBadge(){document.getElementById("purchaseBadge").textContent=`🛒 Unlocked: ${getPurchases().length}`;}
+
+    function renderStore(){
+      const examSel=document.getElementById("mockExamSelect").value, langSel=document.getElementById("mockLangSelect").value;
+      const pur=new Set(getPurchases().map(p=>p.id));
+      const list=getStore().filter(x=>!gQuery||`${x.title} ${x.exam} ${x.rights}`.toLowerCase().includes(gQuery));
+      document.getElementById("storeGrid").innerHTML=list.map(x=>{
+        const isMock=x.id==="mock-10";
+        const label=isMock?`${x.title} (${examSel} • ${langSel})`:x.title;
+        const unlocked=pur.has(x.id);
+        return `<div class="store-card">
+          <div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span class="rights-badge">${x.rights}</span>
+              <span class="price-tag">₹${x.price}</span>
+            </div>
+            <h4 style="margin:8px 0 4px;font-size:15px;">${label}</h4>
+            <small style="color:var(--muted);">${x.exam}</small>
+            <p style="margin:6px 0 0;font-size:12.5px;color:var(--muted);">${x.sample||""}</p>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="btn ${unlocked?"btn-ent":"btn-gold"}" style="flex:1" onclick="demoCheckout('${x.id}','${label.replace(/'/g,"")}',${x.price},'${x.checkout||""}')">${unlocked?"✓ Unlocked (Open)":"Buy Demo ₹"+x.price}</button>
+            <button type="button" class="btn btn-outline" onclick="editStoreItem('${x.id}')">Edit</button>
+            <button type="button" class="btn btn-game" onclick="deleteStoreItem('${x.id}')">Del</button>
+          </div>
+        </div>`;
+      }).join("");
+      updatePurchaseBadge();
+    }
+    function demoCheckout(id,title,price,url){
+      if(url){window.open(url,"_blank","noopener,noreferrer");return;}
+      const list=getPurchases();
+      if(!list.some(p=>p.id===id)){list.unshift({id,title,price,orderId:"GNZ-"+Date.now().toString().slice(-6)});localStorage.setItem(PUR_KEY,JSON.stringify(list));showToast("Demo purchase unlocked!");renderStore();}
+      openPurchasesModal();
+    }
+    function openPurchasesModal(){
+      const list=getPurchases();
+      openModal("My Purchases","Unlocked Digital Items",list.length?list.map(p=>`<div class="mgr-item"><div><strong>${p.title}</strong><br/><small style="color:var(--muted)">Order: ${p.orderId} • ₹${p.price}</small></div><span class="rights-badge">Ready</span></div>`).join(""):`<p style="color:var(--muted);">No items unlocked yet.</p>`,false);
+    }
+    function saveStoreItem(e){
+      e.preventDefault();
+      const id=document.getElementById("stEditId").value||("st-"+Date.now());
+      const item={id,title:document.getElementById("stTitle").value.trim(),exam:document.getElementById("stExam").value.trim(),price:Number(document.getElementById("stPrice").value||0),rights:document.getElementById("stRights").value,checkout:document.getElementById("stCheckout").value.trim(),sample:document.getElementById("stSample").value.trim()||"Custom storefront item."};
+      const store=getStore();const idx=store.findIndex(x=>x.id===id);
+      if(idx>=0)store[idx]=item;else store.unshift(item);
+      saveStore(store);e.target.reset();document.getElementById("stEditId").value="";renderStore();showToast("Store item saved!");
+    }
+    function editStoreItem(id){const x=getStore().find(i=>i.id===id);if(!x)return;document.getElementById("stEditId").value=x.id;document.getElementById("stTitle").value=x.title;document.getElementById("stExam").value=x.exam;document.getElementById("stPrice").value=x.price;document.getElementById("stRights").value=x.rights;document.getElementById("stCheckout").value=x.checkout||"";document.getElementById("stSample").value=x.sample||"";showToast("Loaded into builder");}
+    function deleteStoreItem(id){saveStore(getStore().filter(x=>x.id!==id));renderStore();showToast("Item removed");}
+    function exportStoreJson(){copyText(JSON.stringify(getStore(),null,2),"Store JSON copied!");}
+    function openImportStoreModal(){
+      openModal("JSON Import","Import Storefront Catalog JSON",`<textarea id="impJsonArea" rows="7" style="width:100%;border-radius:8px;padding:8px;" placeholder='[{"id":"x","title":"Pack","exam":"SSC","price":99,"rights":"genZnexis Original"}]'></textarea><button type="button" class="btn btn-ent" style="margin-top:10px;" onclick="applyImportStore()">Apply JSON</button>`,false);
+    }
+    function applyImportStore(){
+      try{const arr=JSON.parse(document.getElementById("impJsonArea").value);if(!Array.isArray(arr)||!arr.length)throw 0;saveStore(arr);renderStore();closeModal();showToast("Catalog imported!");}
+      catch{showToast("Invalid JSON array");}
+    }
+
+    /* 10-Voice AI English Spoken Teacher */
+    const VOICES=[
+      {name:"Aria",role:"Girl 1 • Warm",pitch:1.25,rate:0.98},{name:"Meera",role:"Girl 2 • Clear",pitch:1.2,rate:1.0},{name:"Diya",role:"Girl 3 • Tutor",pitch:1.3,rate:0.95},
+      {name:"Riya",role:"Girl 4 • Fluent",pitch:1.18,rate:1.05},{name:"Tara",role:"Girl 5 • Soft",pitch:1.22,rate:0.92},
+      {name:"Aarav",role:"Boy 1 • Mentor",pitch:0.88,rate:0.98},{name:"Rohan",role:"Boy 2 • Interview",pitch:0.85,rate:1.02},{name:"Kabir",role:"Boy 3 • Calm",pitch:0.9,rate:0.94},
+      {name:"Dev",role:"Boy 4 • Energetic",pitch:0.94,rate:1.08},{name:"Vikram",role:"Boy 5 • Deep",pitch:0.8,rate:0.96}
+    ];
+    let selVoice=0,trialSec=600,trialTimerId=null;
+    function renderVoices(){
+      document.getElementById("voiceGrid").innerHTML=VOICES.map((v,i)=>`<button type="button" class="voice-btn ${i===selVoice?"active":""}" onclick="selVoice=${i};renderVoices();document.getElementById('spokenStatus').textContent='Selected Voice: ${v.name} (${v.role})';"><strong>${v.name}</strong><br/><span style="opacity:.8">${v.role}</span></button>`).join("");
+    }
+    function speakTutor(){
+      const v=VOICES[selVoice],txt=document.getElementById("spokenText").value.trim()||"Hello!";
+      try{
+        if("speechSynthesis"in window){
+          window.speechSynthesis.cancel();
+          const u=new SpeechSynthesisUtterance(txt);u.lang="en-IN";u.pitch=v.pitch;u.rate=v.rate;
+          window.speechSynthesis.speak(u);
+        }
+      }catch{}
+      beep(580,0.08);
+      document.getElementById("spokenStatus").textContent=`🔊 Speaking as ${v.name} (${v.role})...`;
+    }
+    function stopTutor(){try{if("speechSynthesis"in window)window.speechSynthesis.cancel();}catch{}document.getElementById("spokenStatus").textContent="⏹ Stopped.";}
+    function toggleTrialTimer(){
+      if(trialTimerId){clearInterval(trialTimerId);trialTimerId=null;document.getElementById("trialBtn").textContent="▶ Resume Trial";return;}
+      document.getElementById("trialBtn").textContent="⏸ Pause Trial";
+      trialTimerId=setInterval(()=>{
+        if(trialSec<=0){clearInterval(trialTimerId);trialTimerId=null;showToast("Free trial ended — unlock ₹99 demo!");return;}
+        trialSec--;
+        document.getElementById("trialTimer").textContent=`⏱ Free Trial: ${String(Math.floor(trialSec/60)).padStart(2,"0")}:${String(trialSec%60).padStart(2,"0")}`;
+      },1000);
+    }
+    function unlockOneToOneDemo(){demoCheckout("spoken-99","1-to-1 Spoken AI Demo Pack",99,"");}
+
+    /* ========= MODAL & AI ========= */
+    function openModal(badge,title,html,reader){document.getElementById("modalBadge").textContent=badge;document.getElementById("modalTitle").textContent=title;document.getElementById("modalBody").innerHTML=html;document.getElementById("readerControls").style.display=reader?"flex":"none";document.getElementById("modalBg").classList.add("open");}
+    function closeModal(){document.getElementById("modalBg").classList.remove("open");}
+    function openInfo(t){openModal("Info",t,`<p><strong>genZnexis</strong> — Learn • Tech • Play • Entertain. Includes 105+ Govt Exams, NCERT links, Current Affairs, 4 Real Games, No-Code Storefront &amp; 10-Voice Spoken AI.</p>`,false);}
+    function sendAi(e){
+      e.preventDefault();const inp=document.getElementById("aiIn"),q=inp.value.trim();if(!q)return;inp.value="";
+      const m=document.getElementById("aiMsgs");m.innerHTML+=`<div class="ai-msg user">${q}</div>`;
+      let reply="Section 1 में 105+ Exams, Section 4 में 4 Real Games और Section 6 में ₹49/₹99 Storefront + 10-Voice Spoken AI उपलब्ध हैं।";
+      if(q.toLowerCase().includes("mock")||q.toLowerCase().includes("store"))reply="Section 6 में ₹49 Weekly CA, ₹99 Monthly CA, ₹99 10-Mock Pack और No-Code Builder दिया गया है।";
+      else if(q.toLowerCase().includes("voice")||q.toLowerCase().includes("english"))reply="Section 6 के AI English Spoken Teacher में 5 Girl और 5 Boy voices + 10-min free trial timer है।";
+      m.innerHTML+=`<div class="ai-msg bot">${reply}</div>`;m.scrollTop=m.scrollHeight;
+    }
+
+    /* ========= INIT ========= */
+    renderExamCatPills(); renderExamDir(); render912(); render18Pills(); render18Grid();
+    renderTemplates(); renderCa(); renderStories(); renderStore(); renderVoices();
+  </script>
+</body>
+</html>
